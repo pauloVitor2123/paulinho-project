@@ -63,6 +63,7 @@ export function Nav() {
           {(
             [
               ["#work", t.nav.work],
+              ["#lab", t.nav.lab],
               ["#experience", t.nav.experience],
               ["#stack", t.nav.stack],
               ["#contact", t.nav.contact],

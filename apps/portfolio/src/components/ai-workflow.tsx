@@ -81,6 +81,25 @@ export function AiWorkflow() {
             </FadeUp>
           ))}
         </div>
+        <FadeUp delay={0.3}>
+          <figure className="mt-12 max-w-3xl mx-auto rounded-2xl border border-accent/30 bg-surface p-8">
+            <figcaption className="text-sm font-semibold mb-4">{t.ai.proof.title}</figcaption>
+            <blockquote className="font-mono text-sm leading-relaxed text-foreground/90 border-l-2 border-accent pl-4">
+              {t.ai.proof.snippet}
+            </blockquote>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-6">
+              <span className="text-xs font-mono text-muted">{t.ai.proof.source}</span>
+              <a
+                href={t.ai.proof.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-accent hover:text-accent-light transition-colors"
+              >
+                {t.ai.proof.cta} →
+              </a>
+            </div>
+          </figure>
+        </FadeUp>
       </div>
     </section>
   );

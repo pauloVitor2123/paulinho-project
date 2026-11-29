@@ -1,6 +1,21 @@
+export type ProjectStatus = "live" | "wip" | "personal";
+export type ProjectLinkKind = "code" | "contract" | "demo";
+
+export interface Project {
+  name: string;
+  company?: string;
+  type: string;
+  description: string;
+  impact: string;
+  tags: string[];
+  status: ProjectStatus;
+  links: { kind: ProjectLinkKind; href: string }[];
+}
+
 export const en = {
   nav: {
     work: "Work",
+    lab: "Lab",
     experience: "Experience",
     stack: "Stack",
     contact: "Contact",
@@ -47,6 +62,8 @@ export const en = {
   },
   projects: {
     title: "Featured projects",
+    status: { live: "Live", wip: "In dev", personal: "Daily use" },
+    links: { code: "Code", contract: "AI contract", demo: "Live demo" } satisfies Record<ProjectLinkKind, string>,
     items: [
       {
         name: "Exploradores",
@@ -58,19 +75,48 @@ export const en = {
           "100K+ active students · Approved by MEC · Used in public and private schools across Brazil",
         tags: ["Flutter", "Dart", "Vue.js", "Node.js", "GraphQL", "Neo4j", "PostgreSQL"],
         status: "live",
+        links: [],
+      },
+    ] as Project[],
+  },
+  lab: {
+    title: "Lab: what I build after hours",
+    sub: "Side projects where I try new tech, architectures and new ways of working with AI.",
+    items: [
+      {
+        name: "paulinho-project",
+        type: "Monorepo · AI-built",
+        description:
+          "An experiment: shipping production-grade products without typing code. AI writes it; I own the architecture, review every change and keep a working contract with rules like mandatory TDD and \"every new technology needs 3 options and a recommendation\".",
+        impact: "3 apps · ~110 automated tests · 0 lines typed by hand",
+        tags: ["pnpm workspaces", "TypeScript strict", "Claude Code", "Vitest", "Drizzle"],
+        status: "wip",
+        links: [
+          { kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project" },
+          { kind: "contract", href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md" },
+        ],
       },
       {
-        name: "Orga Brain",
-        company: "Side Project",
-        type: "SaaS · AI-native",
+        name: "Gaston",
+        type: "Personal finance · AI advisor",
         description:
-          "White-label corporate chatbot platform with RAG. Learns from each company's documents, answers with a confidence score, and auto-escalates to Zendesk when it doesn't know enough — saving real support hours.",
-        impact:
-          "Multi-tenant architecture · Semantic retrieval · Embeddable widget · In development",
-        tags: ["Next.js", "Node.js", "TypeScript", "Supabase", "pgvector", "OpenRouter"],
-        status: "wip",
+          "My personal finance copilot. Imports Nubank, Flash and Mercado Pago statements, auto-detects the bank, categorizes spending and blocks duplicate entries. An AI advisor reads my real history and answers questions like \"can I afford this purchase this month?\".",
+        impact: "Daily use · 3 banks supported · ~80 automated tests",
+        tags: ["Next.js", "TypeScript", "SQLite", "Drizzle", "Zod", "Recharts", "OpenAI API"],
+        status: "personal",
+        links: [], // Gaston ainda não está no repositório público
       },
-    ],
+      {
+        name: "Blog do PV",
+        type: "Blog · Publishing platform",
+        description:
+          "My blog on tech, leadership and business, built like a real product: auth, a publishing dashboard, layered architecture and TDD from the very first commit.",
+        impact: "Server Components by default · TDD · In progress",
+        tags: ["Next.js 16", "React 19", "BetterAuth", "PostgreSQL", "Drizzle", "Supabase"],
+        status: "wip",
+        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/apps/blog-do-pv" }],
+      },
+    ] as Project[],
   },
   experience: {
     title: "Experience",
@@ -159,6 +205,14 @@ export const en = {
         desc: "I built evaluation pipelines to validate AI-generated code before it merges. The agent accelerates; I ensure quality. I've also integrated OpenAI and Anthropic Claude directly in product features.",
       },
     ],
+    proof: {
+      title: "Not just talk. This is the contract my agents follow:",
+      snippet:
+        "Every decision about language, library, package or technology must be checked with the project owner — present at least 3 options and recommend 1 with a justification.",
+      source: "CLAUDE.md · paulinho-project",
+      href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md",
+      cta: "Read the full contract",
+    },
   },
   contact: {
     title: "Ready to ship something real.",
@@ -170,7 +224,8 @@ export const en = {
   },
   footer: {
     built: "Built by Paulo Vitor",
-    stack: "Next.js · Tailwind · Framer Motion",
+    source: "Open source on GitHub",
+    href: "https://github.com/pauloVitor2123/paulinho-project",
   },
 };
 

@@ -3,6 +3,7 @@ import type { Translations } from "./en";
 export const pt: Translations = {
   nav: {
     work: "Projetos",
+    lab: "Lab",
     experience: "Experiência",
     stack: "Stack",
     contact: "Contato",
@@ -49,6 +50,8 @@ export const pt: Translations = {
   },
   projects: {
     title: "Projetos em destaque",
+    status: { live: "No ar", wip: "Em dev", personal: "Uso diário" },
+    links: { code: "Código", contract: "Contrato de IA", demo: "Ver demo" },
     items: [
       {
         name: "Exploradores",
@@ -60,17 +63,46 @@ export const pt: Translations = {
           "100K+ alunos ativos · Aprovado pelo MEC · Usado em redes públicas e privadas do Brasil",
         tags: ["Flutter", "Dart", "Vue.js", "Node.js", "GraphQL", "Neo4j", "PostgreSQL"],
         status: "live",
+        links: [],
+      },
+    ],
+  },
+  lab: {
+    title: "Lab: o que construo fora do trabalho",
+    sub: "Projetos pessoais onde testo tecnologias, arquiteturas e jeitos novos de trabalhar com IA.",
+    items: [
+      {
+        name: "paulinho-project",
+        type: "Monorepo · Feito com IA",
+        description:
+          "Um experimento: construir produtos de produção sem digitar código. A IA escreve; eu defino arquitetura, reviso cada mudança e mantenho um contrato de trabalho com regras como TDD obrigatório e \"toda tecnologia nova exige 3 opções e uma recomendação\".",
+        impact: "3 apps · ~110 testes automatizados · 0 linhas digitadas à mão",
+        tags: ["pnpm workspaces", "TypeScript strict", "Claude Code", "Vitest", "Drizzle"],
+        status: "wip",
+        links: [
+          { kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project" },
+          { kind: "contract", href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md" },
+        ],
       },
       {
-        name: "Orga Brain",
-        company: "Projeto Pessoal",
-        type: "SaaS · AI-native",
+        name: "Gaston",
+        type: "Finanças pessoais · Conselheiro com IA",
         description:
-          "Plataforma whitelabel de chatbot corporativo com RAG. Aprende com os documentos de cada empresa, responde com score de confiança e escalona automaticamente para o Zendesk — economizando horas reais de suporte.",
-        impact:
-          "Arquitetura multi-tenant · Retrieval semântico · Widget embeddável · Em desenvolvimento",
-        tags: ["Next.js", "Node.js", "TypeScript", "Supabase", "pgvector", "OpenRouter"],
+          "Meu copiloto financeiro. Importa extratos de Nubank, Flash e Mercado Pago, detecta o banco sozinho, categoriza gastos e evita lançamentos duplicados. Um conselheiro com IA lê meu histórico real e responde perguntas como \"posso fazer essa compra este mês?\".",
+        impact: "Uso diário · 3 bancos suportados · ~80 testes automatizados",
+        tags: ["Next.js", "TypeScript", "SQLite", "Drizzle", "Zod", "Recharts", "OpenAI API"],
+        status: "personal",
+        links: [], // Gaston ainda não está no repositório público
+      },
+      {
+        name: "Blog do PV",
+        type: "Blog · Plataforma de publicação",
+        description:
+          "Meu blog sobre tecnologia, liderança e negócios, construído como produto de verdade: autenticação, painel de publicação, arquitetura em camadas e TDD desde o primeiro commit.",
+        impact: "Server Components por padrão · TDD · Em construção",
+        tags: ["Next.js 16", "React 19", "BetterAuth", "PostgreSQL", "Drizzle", "Supabase"],
         status: "wip",
+        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/apps/blog-do-pv" }],
       },
     ],
   },
@@ -161,6 +193,14 @@ export const pt: Translations = {
         desc: "Construí pipelines de avaliação para validar código gerado por IA antes do merge. O agente acelera; eu garanto a qualidade. Também integrei OpenAI e Anthropic Claude diretamente em features de produto.",
       },
     ],
+    proof: {
+      title: "Não é discurso. Este é o contrato que meus agentes seguem:",
+      snippet:
+        "Toda decisão de linguagem, biblioteca, pacote ou tecnologia deve ser consultada com o dono do projeto — apresente pelo menos 3 opções e recomende 1 com justificativa.",
+      source: "CLAUDE.md · paulinho-project",
+      href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md",
+      cta: "Ler o contrato completo",
+    },
   },
   contact: {
     title: "Pronto para entregar algo real.",
@@ -172,6 +212,7 @@ export const pt: Translations = {
   },
   footer: {
     built: "Feito por Paulo Vitor",
-    stack: "Next.js · Tailwind · Framer Motion",
+    source: "Código aberto no GitHub",
+    href: "https://github.com/pauloVitor2123/paulinho-project",
   },
 };
