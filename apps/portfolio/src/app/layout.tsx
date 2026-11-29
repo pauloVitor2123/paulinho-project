@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Outfit, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { RootProviders } from "@/providers/root-providers";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,13 +14,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Paulo Vitor — Senior Full-Stack Developer & Tech Lead",
+  title: "Paulo Vitor — Tech Lead & Business-Focused Developer",
   description:
-    "Senior Full-Stack Developer & Tech Lead with 7+ years shipping at scale. 100K+ active users. Based in Rio de Janeiro, available for remote work.",
+    "Tech Lead with 7+ years shipping products. Built an education app used by 100K+ students. Based in Rio de Janeiro, available for remote work.",
   openGraph: {
-    title: "Paulo Vitor — Senior Full-Stack Developer & Tech Lead",
+    title: "Paulo Vitor — Tech Lead & Business-Focused Developer",
     description:
-      "Senior Full-Stack Developer & Tech Lead with 7+ years shipping at scale. 100K+ active users. Based in Rio de Janeiro, available for remote work.",
+      "Tech Lead with 7+ years shipping products. Built an education app used by 100K+ students. Based in Rio de Janeiro, available for remote work.",
     type: "website",
   },
   keywords: [
@@ -50,16 +45,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('theme'),d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',t==='dark'||(t===null&&d));})();`,
-          }}
-        />
-      </head>
       <body className="min-h-screen bg-background text-foreground">
         <RootProviders>{children}</RootProviders>
       </body>

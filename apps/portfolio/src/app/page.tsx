@@ -1,6 +1,5 @@
 import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { Numbers } from "@/components/numbers";
+import { BentoGrid } from "@/components/bento/bento-grid";
 import { Pillars } from "@/components/pillars";
 import { Projects } from "@/components/projects";
 import { Lab } from "@/components/lab";
@@ -15,8 +14,7 @@ export default function Page() {
     <>
       <Nav />
       <main>
-        <Hero />
-        <Numbers />
+        <BentoGrid />
         <Pillars />
         <Projects />
         <Lab />
