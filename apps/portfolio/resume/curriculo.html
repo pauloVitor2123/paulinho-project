@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo · Paulo Vitor de Souza</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1c1c22; --muted: #5d5d6b; --soft: #8a8a98; --line: #ececf1;
+    --accent: #0e9f6e; --accent-bg: #ecfdf5; --accent-ink: #065f46;
+    --indigo-bg: #eef2ff; --indigo-ink: #3730a3;
+    --amber-bg: #fff7ed; --amber-ink: #9a3412;
+    --rose-bg: #fff1f2; --rose-ink: #9f1239;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.6pt/1.55 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  .page { width: 210mm; height: 297mm; padding: 15mm 17mm 14mm; position: relative; overflow: hidden; }
+  .page + .page { break-before: page; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* Cabeçalho */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; padding: 16px 20px; border-radius: 14px; background: linear-gradient(120deg, #ecfdf5 0%, #eef2ff 100%); }
+  h1 { font-size: 23pt; letter-spacing: -0.025em; line-height: 1.05; font-weight: 700; }
+  .headline { font-size: 10.6pt; color: var(--accent-ink); font-weight: 600; margin-top: 6px; }
+  .contacts { display: flex; flex-direction: column; gap: 3px; text-align: right; font-size: 8.4pt; color: var(--muted); }
+  .contacts a { color: inherit; text-decoration: none; }
+
+  /* Seções */
+  section { margin-top: 20px; }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  p.summary { font-size: 10pt; line-height: 1.65; color: #34343e; max-width: 165mm; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .kpi { border-radius: 12px; padding: 11px 13px; }
+  .kpi b { display: block; font: 700 15pt/1.1 "JetBrains Mono", monospace; letter-spacing: -0.03em; }
+  .kpi span { display: block; font-size: 7.9pt; line-height: 1.4; margin-top: 5px; color: var(--muted); }
+  .k1 { background: var(--accent-bg); } .k1 b { color: var(--accent-ink); }
+  .k2 { background: var(--indigo-bg); } .k2 b { color: var(--indigo-ink); }
+  .k3 { background: var(--amber-bg); } .k3 b { color: var(--amber-ink); }
+  .k4 { background: var(--rose-bg); } .k4 b { color: var(--rose-ink); }
+
+  /* Experiência */
+  .job { margin-bottom: 15px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-head h3 { font-size: 10.6pt; font-weight: 700; }
+  .when { font: 500 8pt "JetBrains Mono", monospace; color: var(--soft); white-space: nowrap; }
+  .org { font-size: 8.8pt; color: var(--muted); margin: 2px 0 7px; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  li { position: relative; padding-left: 14px; }
+  li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .job.small .org { margin-bottom: 0; }
+  .hl { color: var(--accent-ink); font-weight: 600; }
+
+  /* Projetos */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .proj { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; break-inside: avoid; }
+  .proj h3 { font-size: 10pt; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .proj h3 small { font: 500 7.4pt "JetBrains Mono", monospace; color: var(--soft); }
+  .proj p { font-size: 8.7pt; color: #3a3a45; margin-top: 5px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font-size: 7.5pt; padding: 2px 8px; border-radius: 99px; background: #f4f4f7; color: var(--muted); }
+
+  /* Como uso IA */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .step { border-radius: 12px; padding: 12px 14px; background: var(--indigo-bg); }
+  .step em { font: 600 7.4pt "JetBrains Mono", monospace; font-style: normal; color: var(--indigo-ink); letter-spacing: .06em; }
+  .step b { display: block; font-size: 9.6pt; margin-top: 3px; }
+  .step p { font-size: 8.4pt; color: #3f3f55; margin-top: 4px; line-height: 1.5; }
+  .note { font-size: 8.6pt; color: var(--muted); margin-top: 9px; }
+
+  /* Soft skills e competências */
+  .soft { display: flex; flex-wrap: wrap; gap: 6px; }
+  .soft span { font-size: 8.6pt; font-weight: 600; padding: 4px 11px; border-radius: 99px; background: var(--accent-bg); color: var(--accent-ink); }
+  .skills { display: grid; grid-template-columns: 30mm 1fr; row-gap: 5px; column-gap: 10px; font-size: 8.7pt; }
+  .skills dt { color: var(--soft); font-weight: 600; }
+
+  /* Formação */
+  .edu { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; break-inside: avoid; }
+  .edu b { font-size: 9.6pt; }
+  .edu small { display: block; color: var(--muted); font-size: 8.4pt; margin-top: 2px; line-height: 1.45; }
+  .edu .when { flex-shrink: 0; }
+
+  .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+  footer { position: absolute; bottom: 9mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font: 7.4pt "JetBrains Mono", monospace; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<!-- Página 1 -->
+<div class="page">
+  <header>
+    <div>
+      <h1>Paulo Vitor de Souza</h1>
+      <p class="headline">Tech Lead &amp; Desenvolvedor Focado em Negócios · IA aplicada a produto</p>
+    </div>
+    <div class="contacts">
+      <span>Rio de Janeiro · Remoto</span>
+      <span>paulovitor2123@gmail.com · +55 21 9 9882-2524</span>
+      <a href="https://linkedin.com/in/paulovitor2123">linkedin.com/in/paulovitor2123</a>
+      <a href="https://paulo-site-ten.vercel.app">paulo-site-ten.vercel.app</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Resumo</h2>
+    <p class="summary">Tech Lead com 7+ anos de desenvolvimento e 2+ liderando times. Pego features ambíguas, negocio escopo e prazo direto com os stakeholders e entrego com qualidade e no prazo, sem PM dedicado. Liderei o Edu, tutor de IA generativa usado por 174 mil pessoas, e uso IA no dia a dia com processo: grilling, agentes com skills e code review por severidade.</p>
+    <div class="kpis">
+      <div class="kpi k1"><b>400K+</b><span>conversas com o Edu, tutor de IA que liderei</span></div>
+      <div class="kpi k2"><b>100K+</b><span>alunos no Exploradores</span></div>
+      <div class="kpi k3"><b>83→95%</b><span>health score da plataforma em 8 meses</span></div>
+      <div class="kpi k4"><b>10+</b><span>devs liderados; hoje 4 devs e 1 QA</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experiência</h2>
+    <div class="job">
+      <div class="job-head"><h3>Tech Lead <span style="font-weight:500;color:var(--muted)">· antes Full-Stack Sênior</span></h3><span class="when">nov/2022 – atual</span></div>
+      <p class="org">Jovens Gênios · edtech com +5 mil instituições e +2 mi usuários · Tech Lead desde nov/2024</p>
+      <ul>
+        <li>Tech Lead do <b>Squad</b> (3º ao 9º ano), <b>Alfa</b> (alfabetização) e <b>Arena</b> (olimpíadas entre escolas), além do app Famílias e do Admin interno.</li>
+        <li>Liderei o <b>Edu</b>, tutor de IA do Exploradores, da PoC ao MVP: <span class="hl">400 mil conversas e 174 mil usuários em 12 meses, 89,5% de avaliações positivas</span>, com custo controlado por uma cadeia de dois modelos.</li>
+        <li>Conduzo cada feature como um projeto: negocio escopo e prazo com os stakeholders e crio ritos de alinhamento contra falsas expectativas.</li>
+        <li>Levei o health score da plataforma de <span class="hl">83% para 95% em 8 meses</span> com code review estruturado e padrões de qualidade.</li>
+        <li>Construí do zero a maior parte do Exploradores, app de aprendizagem gamificada e adaptativa com 100K+ alunos.</li>
+        <li>Lidero 4 devs e 1 QA com 1:1s e plano de desenvolvimento; Spec-Driven Development e TDD são o padrão do time.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Desenvolvedor Frontend</h3><span class="when">abr/2021 – dez/2022</span></div>
+      <p class="org">TDSA Sistemas · ERP para o setor de saúde</p>
+      <ul>
+        <li>Referência de frontend: code reviews, componentes em React e TypeScript e testes com Jest e Playwright.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Desenvolvedor Full-Stack</h3><span class="when">ago/2020 – fev/2021</span></div>
+      <p class="org">Signo Web</p>
+      <ul><li>Apps web e mobile (React, React Native, Laravel) para varejo, serviços e logística.</li></ul>
+    </div>
+    <div class="job small">
+      <div class="job-head"><h3>Estágios em desenvolvimento</h3><span class="when">jun/2018 – jun/2020</span></div>
+      <p class="org">FSB Comunicação (Laravel, PHP) · Banco do Brasil (automação com VBA e Selenium)</p>
+    </div>
+  </section>
+
+  <footer><span>Paulo Vitor de Souza · Currículo</span><span>1 / 2</span></footer>
+</div>
+
+<!-- Página 2 -->
+<div class="page">
+  <section style="margin-top:0">
+    <h2>Como uso IA</h2>
+    <div class="steps">
+      <div class="step"><em>01 · ANTES DE CODAR</em><b>Grilling e PRD</b><p>A IA me entrevista até não sobrar ambiguidade. Sai um PRD e issues em fatias verticais.</p></div>
+      <div class="step"><em>02 · IMPLEMENTAÇÃO</em><b>Agentes, skills e TDD</b><p>Claude Code, Codex e Cursor guiados por skills e por um contrato de regras, em ciclos de TDD.</p></div>
+      <div class="step"><em>03 · REVISÃO</em><b>Review com a skill goal</b><p>Identifica problemas, classifica por severidade e corrige. Eu decido o que entra.</p></div>
+    </div>
+    <p class="note">Em produção: LLMs via OpenAI e OpenRouter, cadeia de modelos para custo e observabilidade no Helicone.</p>
+  </section>
+
+  <section>
+    <h2>Projetos próprios</h2>
+    <div class="grid2">
+      <div class="proj"><h3>Gaston <small>no ar · Telegram</small></h3>
+        <p>O caixa do motorista de aplicativo: um LLM transforma mensagens livres em receitas, gastos e jornadas, e o /status mostra lucro, R$/hora e R$/km.</p>
+        <div class="chips"><span class="chip">Cloudflare Workers</span><span class="chip">D1</span><span class="chip">LLM multi-provider</span></div></div>
+      <div class="proj"><h3>IndicAi <small>no ar · web</small></h3>
+        <p>Receitas por voz: você fala os ingredientes que tem e recebe receitas em poucos cliques.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">Whisper</span><span class="chip">OpenRouter</span></div></div>
+      <div class="proj"><h3>Partyu <small>em desenvolvimento</small></h3>
+        <p>Indica o evento certo já com o grupo para ir junto. Nasceu no meu TCC; pesquisa com 163 pessoas mostrou que 72,1% têm dificuldade de achar eventos.</p>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">Supabase</span><span class="chip">Embeddings</span></div></div>
+      <div class="proj"><h3>paulinho-project <small>open source</small></h3>
+        <p>Monorepo com blog e portfólio feitos por agentes de IA sob um contrato de regras. Eu defino a arquitetura e reviso cada mudança.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript strict</span><span class="chip">Vitest</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Soft skills</h2>
+    <div class="soft">
+      <span>Liderança</span><span>Gestão de projetos</span><span>Comunicação com stakeholders</span><span>Negociação de escopo</span><span>Resolução de conflitos</span><span>Proatividade</span><span>Visão de negócio</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <h2>Formação</h2>
+        <div class="edu"><div><b>Pós-graduação em Gestão de Projetos</b> · UFRJ
+          <small>Artigo sobre a implantação de um tutor de IA generativa (estudo de caso do Edu)</small></div><span class="when">2025 – 2026</span></div>
+        <div class="edu"><div><b>Bacharelado em Sistemas de Informação</b> · Cesgranrio
+          <small>TCC: app que conecta pessoas a eventos, origem do Partyu</small></div><span class="when">2020 – 2023</span></div>
+        <div class="edu"><div><b>Técnico em Informática</b> · Santo Inácio
+          <small>e Técnico em Administração · Senac</small></div><span class="when">2016 – 2019</span></div>
+      </div>
+      <div>
+        <h2>Competências técnicas</h2>
+        <dl class="skills">
+          <dt>Frontend</dt><dd>Next.js, React, TypeScript, Rive</dd>
+          <dt>Backend</dt><dd>Node.js, PHP, Laravel, Java, Python</dd>
+          <dt>Dados e cloud</dt><dd>PostgreSQL (Neon), AWS, GCP</dd>
+          <dt>Mobile</dt><dd>React Native, Flutter</dd>
+          <dt>Qualidade</dt><dd>TDD, Vitest, Jest, Playwright</dd>
+          <dt>IA</dt><dd>Claude Code, Codex, Cursor, OpenAI, OpenRouter</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Idiomas e certificações</h2>
+    <p style="font-size:9pt;color:#3a3a45"><b>Português</b> nativo · <b>Inglês</b> B2, em curso na Cultura Inglesa</p>
+    <p style="font-size:8.6pt;color:var(--muted);margin-top:4px">Especialização em React e Fundamentos de React Native (Rocketseat) · Neo4j Fundamentals (Neo4j Graph Academy)</p>
+  </section>
+
+  <footer><span>github.com/pauloVitor2123</span><span>2 / 2</span></footer>
+</div>
+</body>
+</html>

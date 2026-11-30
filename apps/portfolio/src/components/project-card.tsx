@@ -2,6 +2,7 @@
 
 import type { Project, ProjectStatus } from "@/i18n/en";
 import { useLang } from "@/i18n/context";
+import { MediaViewer } from "./media-viewer";
 
 const statusStyles: Record<ProjectStatus, { badge: string; dot: string; text: string }> = {
   live: { badge: "bg-success/20 border-success/30", dot: "bg-success", text: "text-success" },
@@ -58,6 +59,15 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           <span className={`text-xs font-medium ${status.text}`}>{t.projects.status[project.status]}</span>
         </div>
       </div>
+
+      {project.media && (
+        <MediaViewer
+          src={project.media.src}
+          alt={project.media.alt}
+          thumbClassName={project.media.cover ? "object-cover object-bottom" : "object-contain"}
+          className={`${compact ? "h-56" : "h-72"} w-full border-b border-border bg-surface-sunken`}
+        />
+      )}
 
       <div className="flex flex-col flex-1 p-6">
         {project.company && (

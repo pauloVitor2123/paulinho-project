@@ -81,6 +81,20 @@ export function AiWorkflow() {
             </FadeUp>
           ))}
         </div>
+        <FadeUp delay={0.2}>
+          <div className="mt-12 max-w-3xl mx-auto rounded-2xl border border-border bg-surface p-8">
+            <h3 className="font-sans text-lg font-semibold mb-5">{t.ai.production.title}</h3>
+            <ul className="flex flex-col gap-4" role="list">
+              {t.ai.production.items.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeUp>
+
         <FadeUp delay={0.3}>
           <figure className="mt-12 max-w-3xl mx-auto rounded-2xl border border-accent/30 bg-surface p-8">
             <figcaption className="text-sm font-semibold mb-4">{t.ai.proof.title}</figcaption>

@@ -17,7 +17,7 @@ export function Projects() {
           </h2>
         </FadeUp>
 
-        <div className={single ? "max-w-3xl mx-auto" : "grid grid-cols-1 lg:grid-cols-2 gap-8"}>
+        <div className={single ? "max-w-3xl mx-auto" : "grid grid-cols-1 lg:grid-cols-2 items-start gap-8"}>
           {t.projects.items.map((project, i) => (
             <FadeUp key={project.name} delay={i * 0.15}>
               <ProjectCard project={project} index={i} />

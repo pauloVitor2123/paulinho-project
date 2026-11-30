@@ -10,6 +10,7 @@ const categoryColors: Record<string, string> = {
   Databases: "text-amber-400 border-amber-400/30 bg-amber-400/8",
   Testing: "text-pink-400 border-pink-400/30 bg-pink-400/8",
   DevOps: "text-orange-400 border-orange-400/30 bg-orange-400/8",
+  "Cloud & DevOps": "text-orange-400 border-orange-400/30 bg-orange-400/8",
   "AI & Agents": "text-indigo-400 border-indigo-400/30 bg-indigo-400/8",
   // PT labels
   "Bancos de Dados": "text-amber-400 border-amber-400/30 bg-amber-400/8",

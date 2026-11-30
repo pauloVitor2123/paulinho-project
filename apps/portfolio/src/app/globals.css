@@ -2,39 +2,92 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Bento OS — design tokens (Refined Dark Tech).
+ * Tema único escuro. Especificação: Claude Doc "Bento OS: Passo 1 do portfólio".
+ * Os nomes antigos (--background, --foreground, --muted, --surface-2) continuam
+ * apontando para os tokens novos para as seções legadas abaixo da primeira dobra.
+ */
 :root {
-  --background: #ffffff;
-  --surface: #f1f5f9;
-  --surface-2: #e2e8f0;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-}
+  color-scheme: dark;
 
-.dark {
-  --background: #050816;
-  --surface: #0d1117;
-  --surface-2: #161b22;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --border: #21262d;
+  /* Cor */
+  --bg: #09090b;
+  --bg-dots: rgba(255, 255, 255, 0.035);
+  --surface: #121215;
+  --surface-raised: #18181c;
+  --surface-sunken: #0d0d10;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #8b8b94;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --achievement: #f59e0b;
+  --achievement-soft: rgba(245, 158, 11, 0.12);
+  --info: #818cf8;
+  --danger: #f87171;
+
+  /* Elevação */
+  --elev-card: var(--highlight-top);
+  --elev-card-hover: var(--highlight-top), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --elev-window: var(--highlight-top), 0 24px 64px rgba(0, 0, 0, 0.55);
+  --elev-toast: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 600ms;
+
+  /* Camadas */
+  --z-dock: 40;
+  --z-topbar: 50;
+  --z-backdrop: 60;
+  --z-window: 70;
+  --z-palette: 80;
+  --z-toast: 90;
+
+  /* Aliases das seções legadas */
+  --background: var(--bg);
+  --surface-2: var(--surface-raised);
+  --foreground: var(--text);
+  --muted: var(--text-muted);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-surface-2: var(--surface-raised);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
   --color-border: var(--border);
-  --color-accent: #6366f1;
-  --color-accent-light: #818cf8;
-  --color-success: #10b981;
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--info);
+  --color-accent-light: #a5b4fc;
+  --color-success: var(--accent);
   --color-success-light: #34d399;
+  --color-emerald: var(--accent);
+  --color-achievement: var(--achievement);
+  --color-info: var(--info);
 
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-inter);
   --font-body: var(--font-inter);
   --font-mono: var(--font-jetbrains);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-out-expo: var(--ease-out);
 }
 
 * {
@@ -46,66 +99,75 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dots) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(40px, -60px) scale(1.08); }
-  66% { transform: translate(-30px, 30px) scale(0.94); }
+:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
 }
 
-@keyframes blob2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-50px, 40px) scale(1.05); }
-  66% { transform: translate(40px, -30px) scale(0.96); }
+/* Superfície padrão do Bento: borda 1px + brilho no topo */
+.bento-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-card);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.animate-blob { animation: blob 9s ease-in-out infinite; }
-.animate-blob2 { animation: blob2 12s ease-in-out infinite; }
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+.bento-surface:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--elev-card-hover);
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s ease-out forwards;
+.squircle {
+  border-radius: 32%;
 }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-
-.gradient-text {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@supports (corner-shape: squircle) {
+  .squircle {
+    border-radius: 50%;
+    corner-shape: squircle;
+  }
 }
 
-.glass {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+@keyframes bento-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
+.bento-in {
+  animation: bento-in var(--dur-slow) var(--ease-out) both;
 }
 
-.dark .hero-grid {
-  background-image:
-    linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bento-in {
+    animation: none;
+  }
+
+  .bento-surface {
+    transition: none;
+  }
 }
 
 .timeline-dot::before {
@@ -116,6 +178,17 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background: #6366f1;
-  box-shadow: 0 0 0 3px var(--background), 0 0 0 5px #6366f1;
+  background: var(--info);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--info);
+}
+
+/* Visualizador de GIF (MediaViewer) */
+.media-dialog::backdrop {
+  background: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(6px);
+}
+.media-dialog[open] {
+  animation: bento-in var(--dur-base) var(--ease-out);
 }
