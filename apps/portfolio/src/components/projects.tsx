@@ -3,16 +3,22 @@
 import { FadeUp } from "./fade-up";
 import { ProjectCard } from "./project-card";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 export function Projects() {
   const { t } = useLang();
+  const embedded = useEmbedded();
   const single = t.projects.items.length === 1;
 
   return (
-    <section id="work" className="py-24 bg-surface" aria-labelledby="projects-title">
+    <section
+      id={embedded ? undefined : "work"}
+      className={embedded ? "py-2" : "py-24 bg-surface"}
+      aria-labelledby={embedded ? undefined : "projects-title"}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        <FadeUp>
-          <h2 id="projects-title" className="font-sans text-3xl md:text-4xl font-bold text-center mb-16">
+        <FadeUp className={embedded ? "hidden" : ""}>
+          <h2 id={embedded ? undefined : "projects-title"} className="font-sans text-3xl md:text-4xl font-bold text-center mb-16">
             {t.projects.title}
           </h2>
         </FadeUp>

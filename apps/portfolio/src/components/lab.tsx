@@ -3,16 +3,22 @@
 import { FadeUp } from "./fade-up";
 import { ProjectCard } from "./project-card";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 export function Lab() {
   const { t } = useLang();
+  const embedded = useEmbedded();
 
   return (
-    <section id="lab" className="py-24 bg-background border-b border-border" aria-labelledby="lab-title">
+    <section
+      id={embedded ? undefined : "lab"}
+      className={embedded ? "py-2" : "py-24 bg-background border-b border-border"}
+      aria-labelledby={embedded ? undefined : "lab-title"}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        <FadeUp>
+        <FadeUp className={embedded ? "hidden" : ""}>
           <div className="text-center mb-16">
-            <h2 id="lab-title" className="font-sans text-3xl md:text-4xl font-bold mb-4">
+            <h2 id={embedded ? undefined : "lab-title"} className="font-sans text-3xl md:text-4xl font-bold mb-4">
               {t.lab.title}
             </h2>
             <p className="text-muted text-lg max-w-2xl mx-auto">{t.lab.sub}</p>
