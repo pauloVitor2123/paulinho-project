@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo · Paulo Vitor de Souza</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  :root { --ink:#111114; --muted:#55555f; --line:#e3e3e8; --accent:#0e9f6e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.4pt/1.42 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+  h1 { font-size: 21pt; letter-spacing: -0.02em; line-height:1.1; }
+  .headline { font-size: 10.5pt; margin-top: 3px; }
+  .contacts { text-align:right; font-size: 8.4pt; color: var(--muted); line-height:1.5; }
+  .contacts a { color: inherit; text-decoration: none; }
+  h2 { font-size: 8pt; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 12px 0 6px; }
+  p.summary { font-size: 9.6pt; }
+  .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .kpi { border:1px solid var(--line); border-radius:6px; padding:7px 9px; }
+  .kpi b { display:block; font: 600 14pt/1.1 "JetBrains Mono", monospace; letter-spacing:-0.02em; }
+  .kpi span { font-size: 7.8pt; color: var(--muted); line-height:1.3; display:block; margin-top:2px; }
+  .job { margin-bottom: 8px; break-inside: avoid; }
+  .job-head { display:flex; justify-content:space-between; gap: 10px; align-items: baseline; }
+  .job-head h3 { font-size: 10pt; }
+  .job-head .when { font-size: 8.2pt; color: var(--muted); white-space: nowrap; }
+  .org { font-size: 8.6pt; color: var(--muted); margin-bottom: 3px; }
+  ul { padding-left: 13px; }
+  li { margin: 1.5px 0; }
+  li::marker { color: var(--accent); }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .proj b { font-size: 9.4pt; }
+  .proj p { font-size: 8.6pt; color: #2b2b33; }
+  .proj .meta { font-size: 7.8pt; color: var(--muted); }
+  .edu { display:flex; justify-content:space-between; gap: 10px; margin-bottom: 5px; break-inside: avoid; }
+  .edu > span { white-space: nowrap; flex-shrink: 0; }
+  .edu small { display:block; color: var(--muted); font-size: 8.2pt; }
+  .tags { font-size: 8.6pt; }
+  .tags b { font-weight: 600; }
+  .page2 { break-before: page; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Paulo Vitor de Souza</h1>
+    <p class="headline">Tech Lead &amp; Desenvolvedor Focado em Negócios · IA aplicada a produto</p>
+  </div>
+  <div class="contacts">
+    Rio de Janeiro, Brasil · Remoto<br>
+    paulovitor2123@gmail.com · +55 21 9 9882-2524<br>
+    <a href="https://linkedin.com/in/paulovitor2123">linkedin.com/in/paulovitor2123</a> ·
+    <a href="https://github.com/pauloVitor2123">github.com/pauloVitor2123</a><br>
+    <a href="https://paulo-site-ten.vercel.app">paulo-site-ten.vercel.app</a>
+  </div>
+</header>
+
+<h2>Resumo</h2>
+<p class="summary">Tech Lead com 7+ anos de desenvolvimento e 2+ liderando times: 10+ devs ao longo da carreira, hoje 4 devs e 1 QA. Meu ponto forte é pegar features ambíguas, negociar escopo e prazo direto com os stakeholders e entregar com qualidade e no prazo, sem PM cobrando, com ritos de alinhamento que evitam falsas expectativas. Liderei o Edu, tutor de IA generativa usado por 174 mil pessoas, e construí ~80% da plataforma Exploradores. Uso IA com processo: grilling antes de codar, agentes com skills e code review classificado por severidade.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>400K+</b><span>conversas com o Edu, tutor de IA que liderei, em 12 meses</span></div>
+  <div class="kpi"><b>100K+</b><span>alunos no Exploradores, plataforma que construí do zero</span></div>
+  <div class="kpi"><b>83→95%</b><span>health score da plataforma em 8 meses como Tech Lead</span></div>
+  <div class="kpi"><b>10+</b><span>devs liderados; hoje 4 devs e 1 QA</span></div>
+</div>
+
+<h2>Experiência</h2>
+<div class="job">
+  <div class="job-head"><h3>Tech Lead · antes Desenvolvedor Full-Stack Sênior</h3><span class="when">Nov/2022 – atual · Tech Lead desde Nov/2024</span></div>
+  <p class="org">Jovens Gênios · edtech de aprendizagem adaptativa e gamificada, com +5 mil instituições públicas e privadas e +2 mi usuários</p>
+  <ul>
+    <li>Tech Lead dos produtos Squad (3º ao 9º ano), Alfa (alfabetização, 1º e 2º ano) e Arena (olimpíadas e competições entre escolas), além do app Famílias e do Admin interno.</li>
+    <li>Liderei o Edu, tutor de IA generativa do Exploradores, da PoC (jun/2025) ao MVP (set/2025) e à expansão com áudio e transcrição: 400.387 conversas e 174.593 usuários únicos em 12 meses, com 89,5% de avaliações positivas.</li>
+    <li>Controlei o custo de LLM com uma cadeia de dois modelos (um econômico responde primeiro, um mais robusto entra só em caso de falha), com custo monitorado no Helicone.</li>
+    <li>Conduzo cada feature como um projeto: negocio escopo e prazo com os stakeholders e crio ritos de alinhamento contra falsas expectativas, entregando sem PM dedicado.</li>
+    <li>Aumentei o health score da plataforma de 83% para 95% em 8 meses, com code review estruturado e padrões de qualidade.</li>
+    <li>Construí ~80% do Exploradores (100K+ alunos em Android, iOS e Web), incluindo a gamificação com missões, planetas, XP e progressão adaptativa em grafo.</li>
+    <li>Estabeleci Spec-Driven Development e TDD como padrão do time; conduzo 1:1s, feedback e plano de desenvolvimento do time.</li>
+    <li>Stack atual: Next.js, Neon (PostgreSQL), monorepo, Rive, AWS e GCP. Antes: Flutter, Vue.js, Node.js, GraphQL e Neo4j.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Desenvolvedor Frontend</h3><span class="when">Abr/2021 – Dez/2022</span></div>
+  <p class="org">TDSA Sistemas · ERP para o setor de saúde</p>
+  <ul>
+    <li>Referência técnica de frontend: code reviews, componentes reutilizáveis em React e TypeScript e testes com Jest e Playwright.</li>
+    <li>Participei do planejamento técnico de features e dos contratos de API com o backend .NET.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Desenvolvedor Full-Stack</h3><span class="when">Ago/2020 – Fev/2021</span></div>
+  <p class="org">Signo Web</p>
+  <ul><li>Aplicações web e mobile (React, React Native, Laravel) para clientes de varejo, serviços e logística, do levantamento à entrega.</li></ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Estágios em desenvolvimento</h3><span class="when">Jun/2018 – Jun/2020</span></div>
+  <p class="org">FSB Comunicação (Laravel, PHP, SQL Server) · Banco do Brasil (automação de processos com VBA e Selenium)</p>
+</div>
+
+<div class="page2">
+<h2>Como uso IA no dia a dia</h2>
+<ul>
+  <li><b>Processo antes de ferramenta.</b> Sigo a metodologia de Matt Pocock: grilling para tirar a ambiguidade do problema antes de codar, implementação com agentes guiados por skills e code review com a skill goal, que identifica problemas, classifica por severidade e corrige.</li>
+  <li><b>Ferramentas:</b> Claude Code, Codex e Cursor no desenvolvimento; LLMs via OpenAI e OpenRouter em funcionalidades de produto; Helicone para custo e observabilidade.</li>
+  <li><b>Regras explícitas para agentes:</b> contrato público no meu monorepo com TDD obrigatório e 3 opções antes de qualquer tecnologia nova (github.com/pauloVitor2123/paulinho-project).</li>
+</ul>
+
+<h2>Projetos próprios</h2>
+<div class="two">
+  <div class="proj"><b>Gaston</b> <span class="meta">· github.com/pauloVitor2123/gaston</span>
+    <p>Bot público no Telegram que funciona como caixa do motorista de aplicativo: um LLM transforma mensagens livres em receitas, gastos e jornadas, e o /status mostra lucro, R$/hora e R$/km.</p>
+    <p class="meta">TypeScript · Cloudflare Workers · D1 · grammY · LLM multi-provider</p></div>
+  <div class="proj"><b>IndicAi</b> <span class="meta">· indicaai-pi.vercel.app</span>
+    <p>Receitas por voz: você fala os ingredientes que tem e recebe receitas em poucos cliques. Transcrição com Whisper e sugestões por LLM via OpenRouter.</p>
+    <p class="meta">Next.js 16 · OpenAI Whisper · OpenRouter · Zod · Vitest</p></div>
+  <div class="proj"><b>Partyu</b> <span class="meta">· github.com/pauloVitor2123/partyu</span>
+    <p>Recomendação de eventos para grupos. Nasceu no meu TCC (2023) e virou produto social em 2026, com PRD e 14 specs prontas para agentes. Pesquisa com 163 pessoas: 72,1% têm dificuldade de achar eventos.</p>
+    <p class="meta">React Native · Supabase · Python · Embeddings</p></div>
+  <div class="proj"><b>paulinho-project</b> <span class="meta">· github.com/pauloVitor2123/paulinho-project</span>
+    <p>Monorepo com blog e portfólio feitos com agentes de IA sob um contrato de regras: eu defino arquitetura e reviso cada mudança.</p>
+    <p class="meta">Next.js 16 · TypeScript strict · Drizzle · Vitest</p></div>
+</div>
+
+<h2>Formação</h2>
+<div class="edu"><div><b>Pós-graduação em Gestão de Projetos</b> · UFRJ
+  <small>Artigo: Gestão de projetos para a implantação de um tutor virtual utilizando IA generativa em uma plataforma EdTech (estudo de caso do Edu)</small></div><span class="when mono" style="font-size:8.2pt;color:var(--muted)">2025 – 2026</span></div>
+<div class="edu"><div><b>Bacharelado em Sistemas de Informação</b> · Faculdade Cesgranrio
+  <small>TCC: Aplicativo que conecta pessoas a eventos: avaliando o perfil do usuário (com Samira Habib da Silva), origem do Partyu</small></div><span class="mono" style="font-size:8.2pt;color:var(--muted)">2020 – 2023</span></div>
+<div class="edu"><div><b>Técnico em Informática</b> · Colégio Santo Inácio <small style="display:inline">· Técnico em Administração · Senac</small></div><span class="mono" style="font-size:8.2pt;color:var(--muted)">2016 – 2019</span></div>
+
+<h2>Competências</h2>
+<p class="tags">Liderança técnica · Gestão de projetos por feature · Negociação de escopo com stakeholders · Product engineering · Arquitetura de software · IA aplicada (LLMs em produção, agentes de código) · TypeScript · Next.js · React · Node.js · PostgreSQL · AWS · GCP</p>
+
+<h2>Idiomas e certificações</h2>
+<p class="tags"><b>Português</b> nativo · <b>Inglês</b> B2, em curso na Cultura Inglesa · Especialização em React e Fundamentos de React Native (Rocketseat) · Neo4j Fundamentals (Neo4j Graph Academy)</p>
+</div>
+</body>
+</html>

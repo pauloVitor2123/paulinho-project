@@ -81,6 +81,31 @@ export function AiWorkflow() {
             </FadeUp>
           ))}
         </div>
+        <FadeUp delay={0.2}>
+          <div className="mt-12 max-w-3xl mx-auto">
+            <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-subtle mb-4">
+              {t.ai.references.title}
+            </h3>
+            <ul className="divide-y divide-border rounded-2xl border border-border bg-surface" role="list">
+              {t.ai.references.items.map((ref) => (
+                <li key={ref.label} className="px-5 py-3 text-sm">
+                  {ref.href ? (
+                    <a
+                      href={ref.href}
+                      {...(ref.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="text-foreground hover:text-info transition-colors"
+                    >
+                      {ref.label} <span aria-hidden="true">{ref.href.startsWith("http") ? "↗" : "↓"}</span>
+                    </a>
+                  ) : (
+                    <span className="text-muted">{ref.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeUp>
+
         <FadeUp delay={0.3}>
           <figure className="mt-12 max-w-3xl mx-auto rounded-2xl border border-accent/30 bg-surface p-8">
             <figcaption className="text-sm font-semibold mb-4">{t.ai.proof.title}</figcaption>

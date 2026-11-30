@@ -72,7 +72,7 @@ export function BentoGrid() {
         />
 
         <KpiCard
-          {...k.ownership}
+          {...k.tutor}
           unlockedLabel={b.unlocked}
           className="col-span-2 md:col-span-2 lg:col-span-2"
           style={stagger(5)}

@@ -8,6 +8,7 @@ import { Experience } from "@/components/experience";
 import { Stack } from "@/components/stack";
 import { AiWorkflow } from "@/components/ai-workflow";
 import { Contact } from "@/components/contact";
+import { Education } from "@/components/education";
 
 export default function Page() {
   return (
@@ -19,6 +20,7 @@ export default function Page() {
         <Projects />
         <Lab />
         <Experience />
+        <Education />
         <Stack />
         <AiWorkflow />
         <Contact />

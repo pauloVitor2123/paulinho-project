@@ -26,6 +26,7 @@ export function Nav() {
             [
               ["#lab", t.nav.lab],
               ["#experience", t.nav.experience],
+              ["#formacao", t.nav.education],
               ["#stack", t.nav.stack],
               ["#contact", t.nav.contact],
             ] as const

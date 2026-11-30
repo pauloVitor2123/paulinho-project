@@ -5,6 +5,7 @@ export const pt: Translations = {
     work: "Projetos",
     lab: "Lab",
     experience: "Experiência",
+    education: "Formação",
     stack: "Stack",
     contact: "Contato",
   },
@@ -33,11 +34,11 @@ export const pt: Translations = {
         desc: "em 8 meses como Tech Lead",
       },
       team: { badge: "Time", value: "10+", label: "devs liderados", desc: "hoje 4 devs + 1 QA" },
-      ownership: {
-        badge: "Ownership",
-        value: "~80%",
-        label: "da plataforma Exploradores",
-        desc: "projetada e escrita por mim",
+      tutor: {
+        badge: "IA em produção",
+        value: "400K+",
+        label: "conversas com o Edu, tutor de IA",
+        desc: "174 mil usuários e 89,5% de avaliações positivas; liderei da PoC à escala",
       },
     },
     ai: {
@@ -69,8 +70,8 @@ export const pt: Translations = {
         desc: "Entendo o porquê de cada feature. Isso me torna um engenheiro mais afiado e um parceiro melhor para times de produto e negócio.",
       },
       {
-        title: "AI-Native",
-        desc: "Uso IA como force multiplier — com evals, revisão rigorosa e zero confiança cega. Construí sistemas para validar código gerado por IA antes do merge.",
+        title: "IA com processo",
+        desc: "IA sem processo não entrega. Uso grilling antes de codar, agentes com skills e code review por severidade, e coloquei um tutor de IA em produção para 174 mil usuários.",
       },
       {
         title: "Construtor de Verdade",
@@ -84,14 +85,24 @@ export const pt: Translations = {
     links: { code: "Código", contract: "Contrato de IA", demo: "Ver demo" },
     items: [
       {
-        name: "Exploradores",
-        company: "EdTech · Full Ownership",
-        type: "Edtech · Cross-platform",
+        name: "Edu · Tutor de IA",
+        company: "Jovens Gênios · Tech Lead",
+        type: "IA generativa · EdTech",
         description:
-          "Projetei e construí ~80% de uma plataforma de aprendizagem gamificada do zero — Android, iOS e Web. Motor de progressão em grafo, cinco tipos distintos de quiz, sistema de gamificação completo.",
-        impact:
-          "100K+ alunos ativos · Aprovado pelo MEC · Usado em redes públicas e privadas do Brasil",
-        tags: ["Flutter", "Dart", "Vue.js", "Node.js", "GraphQL", "Neo4j", "PostgreSQL"],
+          "Tutor virtual conversacional dentro do Exploradores. Liderei o projeto da PoC (jun/2025) ao MVP (set/2025) e à expansão com áudio e transcrição. Para controlar custo, uma cadeia de dois modelos: um econômico responde primeiro e um mais robusto só entra em caso de falha.",
+        impact: "400.387 conversas · 174.593 usuários únicos · 89,5% de avaliações positivas (set/2025–set/2026)",
+        tags: ["LLM", "Cadeia de 2 modelos", "Helicone", "Next.js", "Scrum"],
+        status: "live",
+        links: [],
+      },
+      {
+        name: "Exploradores",
+        company: "Jovens Gênios · Full Ownership",
+        type: "Edtech · Android, iOS e Web",
+        description:
+          "Projetei e construí ~80% da plataforma de aprendizagem gamificada do zero: exploração de planetas, batalhas, cinco tipos de quiz e progressão adaptativa em grafo.",
+        impact: "100K+ alunos · Redes públicas e privadas · Empresa com +5 mil instituições atendidas",
+        tags: ["Next.js", "Neon (PostgreSQL)", "Monorepo", "Rive", "AWS", "GCP"],
         status: "live",
         links: [],
       },
@@ -125,6 +136,29 @@ export const pt: Translations = {
         links: [{ kind: "code", href: "https://github.com/pauloVitor2123/gaston" }],
       },
       {
+        name: "IndicAi",
+        type: "Receitas por voz · IA",
+        description:
+          "Você fala os ingredientes que tem em casa e recebe receitas possíveis em poucos cliques. O áudio é transcrito com Whisper e um LLM via OpenRouter sugere as receitas.",
+        impact: "No ar · Da voz à receita em poucos cliques · Testes com Vitest",
+        tags: ["Next.js 16", "React 19", "OpenAI Whisper", "OpenRouter", "Zod", "Vitest"],
+        status: "live",
+        links: [
+          { kind: "demo", href: "https://indicaai-pi.vercel.app" },
+          { kind: "code", href: "https://github.com/pauloVitor2123/indicaai" },
+        ],
+      },
+      {
+        name: "Partyu",
+        type: "Eventos em grupo · Recomendação",
+        description:
+          "Nasceu no meu TCC (2023) como app que recomenda eventos pelo perfil do usuário, com embeddings e similaridade de cosseno. Em 2026 virou produto social: achar programas em comum para grupos de amigos e juntar desconhecidos compatíveis em torno de um evento.",
+        impact: "Pesquisa com 163 pessoas: 72,1% têm dificuldade de achar eventos · PRD e 14 specs prontas para agentes",
+        tags: ["React Native", "Supabase", "Python", "Embeddings", "PRD"],
+        status: "wip",
+        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/partyu" }],
+      },
+      {
         name: "Blog do PV",
         type: "Blog · Plataforma de publicação",
         description:
@@ -141,18 +175,17 @@ export const pt: Translations = {
     downloadResume: "Baixar currículo",
     items: [
       {
-        role: "Tech Lead → Desenvolvedor Full-Stack",
-        company: "Jovens Gênios",
+        role: "Tech Lead · antes Desenvolvedor Full-Stack Sênior",
+        company: "Jovens Gênios · edtech com +5 mil instituições e +2 mi usuários",
         period: "Nov 2022 – Atual",
         bullets: [
-          "Promovido a Tech Lead (Nov 2024): decisões de arquitetura, padrões de código, code reviews estruturados",
-          "Ponto de contato entre negócio e engenharia — briefings, definição de escopo, gestão de backlog",
+          "Tech Lead dos produtos Squad (3º ao 9º ano), Alfa (alfabetização, 1º e 2º ano) e Arena (olimpíadas e competições entre escolas), além do app Famílias e do Admin interno",
+          "Liderei o Edu, tutor de IA generativa do Exploradores, da PoC ao MVP: 400 mil+ conversas e 174 mil+ usuários em 12 meses, com 89,5% de avaliações positivas",
+          "Conduzo cada feature como um projeto: negocio escopo e prazo com os stakeholders e crio ritos de alinhamento contra falsas expectativas, sem PM dedicado",
           "Aumentei o health score da plataforma de 83% para 95% em 8 meses",
-          "Gestão de time: 1:1s, feedback estruturado, mentoria técnica",
-          "Construí ~80% da plataforma — app Flutter multiplataforma com 100K+ usuários ativos",
-          "Arquitetei o sistema de gamificação: missões, planetas, XP, recompensas e progressão adaptativa em grafo Neo4j",
-          "Construí e mantive APIs GraphQL (Node.js) servindo mobile, web e painel admin",
-          "Estabeleci Spec-Driven Development + TDD como padrão de engenharia do time",
+          "Construí ~80% do Exploradores (100K+ alunos, Android, iOS e Web), incluindo a gamificação com progressão adaptativa em grafo",
+          "Lidero 4 devs e 1 QA (10+ devs ao longo da carreira); estabeleci Spec-Driven Development + TDD como padrão do time",
+          "Stack atual: Next.js, Neon (PostgreSQL), monorepo, Rive, AWS e GCP",
         ],
       },
       {
@@ -194,35 +227,44 @@ export const pt: Translations = {
   stack: {
     title: "Stack técnica",
     categories: [
-      { label: "Mobile", items: ["Flutter", "Dart", "React Native"] },
-      { label: "Frontend", items: ["React.js", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS"] },
-      { label: "Backend", items: ["Node.js", "GraphQL", "Laravel", "PHP", ".NET"] },
-      { label: "Bancos de Dados", items: ["PostgreSQL", "Neo4j", "MongoDB", "SQL Server"] },
-      { label: "Testes", items: ["Jest", "Playwright", "Vitest", "TDD", "Spec-Driven"] },
-      { label: "DevOps", items: ["Docker", "GitHub Actions", "CI/CD", "AWS", "GCP"] },
-      { label: "IA & Agentes", items: ["Claude Code", "OpenAI API", "Anthropic API", "RAG", "Prompt Eng."] },
+      { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Rive", "Vue.js"] },
+      { label: "Mobile", items: ["Flutter", "React Native"] },
+      { label: "Backend", items: ["Node.js", "GraphQL", "Python", "Laravel", ".NET"] },
+      { label: "Bancos de Dados", items: ["PostgreSQL", "Neon", "Supabase", "Neo4j", "SQLite / D1"] },
+      { label: "Cloud & DevOps", items: ["AWS", "GCP", "Vercel", "Cloudflare Workers", "Monorepo", "GitHub Actions"] },
+      { label: "Testes", items: ["Vitest", "Jest", "Playwright", "TDD", "Spec-Driven"] },
+      { label: "IA & Agentes", items: ["Claude Code", "Codex", "Cursor", "OpenAI API", "OpenRouter", "Helicone"] },
     ],
   },
   ai: {
     title: "Como uso IA no meu trabalho",
-    sub: "A maioria dos devs usa IA. Eu construí workflows estruturados ao redor dela.",
+    sub: "Mesmo com IA, tudo precisa de processo. Sem ele, nenhum projeto ou funcionalidade sai do lugar. Sigo a metodologia de Matt Pocock em três etapas.",
     items: [
       {
-        phase: "Antes de codar",
-        title: "Eu stresso meus specs",
-        desc: "Descrevo os requisitos e deixo a IA desafiar minhas suposições, expor edge cases e sugerir alternativas arquiteturais. Isso previne retrabalho downstream — o mais caro de todos.",
+        phase: "1 · Antes de codar",
+        title: "Grilling",
+        desc: "Antes de qualquer linha de código, a IA me interroga sobre o problema até não sobrar ambiguidade: regras de negócio, casos de borda e decisões em aberto. O resultado vira spec e glossário do domínio.",
       },
       {
-        phase: "Durante o desenvolvimento",
-        title: "Entrega acelerada",
-        desc: "Boilerplate, testes, code reviews — tudo acelerado. Também construí features usando agentes de IA (Claude Code, Cursor) com prompts que encodam as convenções e padrões de qualidade do projeto.",
+        phase: "2 · Implementação",
+        title: "Agentes com skills",
+        desc: "Agentes (Claude Code, Codex, Cursor) implementam guiados por skills e por um contrato de regras do projeto, como TDD obrigatório e 3 opções antes de qualquer tecnologia nova.",
       },
       {
-        phase: "Nível arquitetural",
-        title: "Evals antes do merge",
-        desc: "Construí pipelines de avaliação para validar código gerado por IA antes do merge. O agente acelera; eu garanto a qualidade. Também integrei OpenAI e Anthropic Claude diretamente em features de produto.",
+        phase: "3 · Revisão",
+        title: "Code review com a skill goal",
+        desc: "Uma skill de review lê a mudança, identifica problemas, classifica cada um por severidade e corrige. Eu reviso o que sobra e decido o que entra.",
       },
     ],
+    references: {
+      title: "Referências",
+      items: [
+        { label: "Matt Pocock · metodologia de desenvolvimento com IA", href: "https://www.mattpocock.com/" },
+        { label: "As skills que uso neste monorepo (.agents/skills)", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/.agents/skills" },
+        { label: "Meu artigo: gestão de projetos para implantar um tutor de IA generativa (UFRJ, 2026)", href: "#formacao" },
+        { label: "Inteligência Artificial aplicada à gestão e liderança · e-book do Grupo Alun", href: "" },
+      ],
+    },
     proof: {
       title: "Não é discurso. Este é o contrato que meus agentes seguem:",
       snippet:
@@ -231,6 +273,47 @@ export const pt: Translations = {
       href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md",
       cta: "Ler o contrato completo",
     },
+  },
+  education: {
+    title: "Formação",
+    sub: "Gestão de projetos e IA aplicada, com pesquisa feita sobre produtos reais.",
+    items: [
+      {
+        degree: "Pós-graduação em Gestão de Projetos",
+        school: "UFRJ",
+        period: "2025 – 2026",
+        work: "Artigo: Gestão de projetos para a implantação de um tutor virtual utilizando IA generativa em uma plataforma EdTech",
+        detail: "Estudo de caso do Edu, o tutor de IA que liderei: ciclo de vida em 5 etapas, custo, design pedagógico e governança de dados (LGPD) à luz do PMBOK 8.",
+      },
+      {
+        degree: "Bacharelado em Sistemas de Informação",
+        school: "Faculdade Cesgranrio",
+        period: "2020 – 2023",
+        work: "TCC: Aplicativo que conecta pessoas a eventos: avaliando o perfil do usuário (com Samira Habib da Silva)",
+        detail: "App em React Native e Supabase com recomendação por perfil e pesquisa com 163 pessoas. Foi a origem do Partyu.",
+      },
+      {
+        degree: "Técnico em Informática",
+        school: "Colégio Santo Inácio",
+        period: "2018 – 2019",
+        work: "",
+        detail: "",
+      },
+      {
+        degree: "Técnico em Administração",
+        school: "Senac",
+        period: "2016 – 2017",
+        work: "",
+        detail: "",
+      },
+    ],
+    extrasTitle: "Certificações e idiomas",
+    extras: [
+      "Especialização em React · Rocketseat",
+      "Fundamentos em React Native · Rocketseat",
+      "Neo4j Fundamentals · Neo4j Graph Academy",
+      "Inglês B2 em curso · Cultura Inglesa",
+    ],
   },
   contact: {
     title: "Pronto para entregar algo real.",

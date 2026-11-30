@@ -17,6 +17,7 @@ export const en = {
     work: "Work",
     lab: "Lab",
     experience: "Experience",
+    education: "Education",
     stack: "Stack",
     contact: "Contact",
   },
@@ -45,11 +46,11 @@ export const en = {
         desc: "in 8 months as Tech Lead",
       },
       team: { badge: "Team", value: "10+", label: "devs led", desc: "today 4 devs + 1 QA" },
-      ownership: {
-        badge: "Ownership",
-        value: "~80%",
-        label: "of the Exploradores platform",
-        desc: "designed and written by me",
+      tutor: {
+        badge: "AI in production",
+        value: "400K+",
+        label: "conversations with Edu, an AI tutor",
+        desc: "174K users and 89.5% positive ratings; I led it from PoC to scale",
       },
     },
     ai: {
@@ -81,8 +82,8 @@ export const en = {
         desc: "I understand the WHY behind every feature. That makes me a sharper engineer and a better partner for product and business teams.",
       },
       {
-        title: "AI-Native",
-        desc: "I treat AI as a force multiplier — with evals, rigorous review, and zero blind trust. I've built systems to validate AI-generated code before it ever merges.",
+        title: "AI with process",
+        desc: "AI without process doesn't ship. I use grilling before coding, agents with skills and severity-ranked code review, and I put an AI tutor in production for 174K users.",
       },
       {
         title: "Real Builder",
@@ -91,19 +92,29 @@ export const en = {
     ],
   },
   projects: {
-    title: "Featured projects",
-    status: { live: "Live", wip: "In dev", personal: "Daily use" },
-    links: { code: "Code", contract: "AI contract", demo: "Live demo" } satisfies Record<ProjectLinkKind, string>,
+    title: "Featured work",
+    status: { live: "Live", wip: "In progress", personal: "Daily use" },
+    links: { code: "Code", contract: "AI contract", demo: "Live demo" },
     items: [
       {
-        name: "Exploradores",
-        company: "EdTech · Full Ownership",
-        type: "Edtech · Cross-platform",
+        name: "Edu · AI tutor",
+        company: "Jovens Gênios · Tech Lead",
+        type: "Generative AI · EdTech",
         description:
-          "Designed and built ~80% of a gamified K-12 learning platform from scratch — Android, iOS, and Web. Graph-based progression engine, five distinct quiz types, full gamification system.",
-        impact:
-          "100K+ active students · Approved by MEC · Used in public and private schools across Brazil",
-        tags: ["Flutter", "Dart", "Vue.js", "Node.js", "GraphQL", "Neo4j", "PostgreSQL"],
+          "A conversational virtual tutor inside Exploradores. I led it from PoC (Jun 2025) to MVP (Sep 2025) and its expansion with audio and transcription. To keep cost under control, a two-model chain: a cheaper model answers first and a stronger one steps in only on failure.",
+        impact: "400,387 conversations · 174,593 unique users · 89.5% positive ratings (Sep 2025–Sep 2026)",
+        tags: ["LLM", "Two-model chain", "Helicone", "Next.js", "Scrum"],
+        status: "live",
+        links: [],
+      },
+      {
+        name: "Exploradores",
+        company: "Jovens Gênios · Full Ownership",
+        type: "Edtech · Android, iOS and Web",
+        description:
+          "I designed and built ~80% of this gamified learning platform from scratch: planet exploration, battles, five quiz types and adaptive progression on a graph.",
+        impact: "100K+ students · Public and private school networks · Company serving 5,000+ institutions",
+        tags: ["Next.js", "Neon (PostgreSQL)", "Monorepo", "Rive", "AWS", "GCP"],
         status: "live",
         links: [],
       },
@@ -137,6 +148,29 @@ export const en = {
         links: [{ kind: "code", href: "https://github.com/pauloVitor2123/gaston" }],
       },
       {
+        name: "IndicAi",
+        type: "Recipes by voice · AI",
+        description:
+          "Say the ingredients you have at home and get possible recipes in a few taps. The audio is transcribed with Whisper and an LLM via OpenRouter suggests the recipes.",
+        impact: "Live · From voice to recipe in a few taps · Tested with Vitest",
+        tags: ["Next.js 16", "React 19", "OpenAI Whisper", "OpenRouter", "Zod", "Vitest"],
+        status: "live",
+        links: [
+          { kind: "demo", href: "https://indicaai-pi.vercel.app" },
+          { kind: "code", href: "https://github.com/pauloVitor2123/indicaai" },
+        ],
+      },
+      {
+        name: "Partyu",
+        type: "Group events · Recommendation",
+        description:
+          "Born as my undergraduate thesis (2023): an app that recommends events from the user's profile, using embeddings and cosine similarity. In 2026 it became a social product: finding plans in common for groups of friends and matching compatible strangers around an event.",
+        impact: "Survey of 163 people: 72.1% struggle to find events · PRD and 14 agent-ready specs",
+        tags: ["React Native", "Supabase", "Python", "Embeddings", "PRD"],
+        status: "wip",
+        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/partyu" }],
+      },
+      {
         name: "Blog do PV",
         type: "Blog · Publishing platform",
         description:
@@ -153,18 +187,17 @@ export const en = {
     downloadResume: "Download résumé",
     items: [
       {
-        role: "Tech Lead → Senior Full-Stack Developer",
-        company: "Jovens Gênios",
+        role: "Tech Lead · previously Senior Full-Stack Developer",
+        company: "Jovens Gênios · edtech serving 5,000+ institutions and 2M+ users",
         period: "Nov 2022 – Present",
         bullets: [
-          "Promoted to Tech Lead (Nov 2024): architecture decisions, code standards, structured code reviews",
-          "Bridge between business and engineering — scope definition, briefings, backlog management",
-          "Raised platform health score from 83% to 95% in 8 months",
-          "Team management: 1:1s, structured feedback, technical mentoring",
-          "Built ~80% of the platform — Flutter cross-platform app with 100K+ active users",
-          "Architected gamification system: missions, planets, XP, rewards, adaptive progression on a Neo4j graph",
-          "Built and maintained GraphQL APIs (Node.js) serving mobile, web, and admin clients",
-          "Established Spec-Driven Development + TDD as the team's engineering standard",
+          "Tech Lead for the Squad (grades 3–9), Alfa (literacy, grades 1–2) and Arena (school olympiads and competitions) products, plus the Families app and the internal Admin",
+          "Led Edu, Exploradores' generative AI tutor, from PoC to MVP: 400K+ conversations and 174K+ users in 12 months, with 89.5% positive ratings",
+          "I run every feature as a project: I negotiate scope and deadlines with stakeholders and set up alignment rituals against false expectations, with no dedicated PM",
+          "Raised the platform health score from 83% to 95% in 8 months",
+          "Built ~80% of Exploradores (100K+ students on Android, iOS and Web), including gamification with adaptive progression on a graph",
+          "Lead 4 devs and 1 QA (10+ devs over my career); made Spec-Driven Development + TDD the team standard",
+          "Current stack: Next.js, Neon (PostgreSQL), monorepo, Rive, AWS and GCP",
         ],
       },
       {
@@ -206,35 +239,44 @@ export const en = {
   stack: {
     title: "Tech stack",
     categories: [
-      { label: "Mobile", items: ["Flutter", "Dart", "React Native"] },
-      { label: "Frontend", items: ["React.js", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS"] },
-      { label: "Backend", items: ["Node.js", "GraphQL", "Laravel", "PHP", ".NET"] },
-      { label: "Databases", items: ["PostgreSQL", "Neo4j", "MongoDB", "SQL Server"] },
-      { label: "Testing", items: ["Jest", "Playwright", "Vitest", "TDD", "Spec-Driven"] },
-      { label: "DevOps", items: ["Docker", "GitHub Actions", "CI/CD", "AWS", "GCP"] },
-      { label: "AI & Agents", items: ["Claude Code", "OpenAI API", "Anthropic API", "RAG", "Prompt Eng."] },
+      { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Rive", "Vue.js"] },
+      { label: "Mobile", items: ["Flutter", "React Native"] },
+      { label: "Backend", items: ["Node.js", "GraphQL", "Python", "Laravel", ".NET"] },
+      { label: "Databases", items: ["PostgreSQL", "Neon", "Supabase", "Neo4j", "SQLite / D1"] },
+      { label: "Cloud & DevOps", items: ["AWS", "GCP", "Vercel", "Cloudflare Workers", "Monorepo", "GitHub Actions"] },
+      { label: "Testing", items: ["Vitest", "Jest", "Playwright", "TDD", "Spec-Driven"] },
+      { label: "AI & Agents", items: ["Claude Code", "Codex", "Cursor", "OpenAI API", "OpenRouter", "Helicone"] },
     ],
   },
   ai: {
-    title: "How I work with AI",
-    sub: "Most developers use AI. I've built structured workflows around it.",
+    title: "How I use AI at work",
+    sub: "Even with AI, everything needs a process. Without one, no project or feature gets anywhere. I follow Matt Pocock's methodology in three steps.",
     items: [
       {
-        phase: "Before coding",
-        title: "I grill my specs",
-        desc: "I describe requirements and let AI challenge my assumptions, expose edge cases, and suggest architectural alternatives. This prevents downstream rework — the most expensive kind.",
+        phase: "1 · Before coding",
+        title: "Grilling",
+        desc: "Before any code, the AI questions me about the problem until no ambiguity is left: business rules, edge cases and open decisions. The output becomes a spec and a domain glossary.",
       },
       {
-        phase: "During development",
-        title: "Accelerated delivery",
-        desc: "Boilerplate, tests, code reviews — all accelerated. I've also built features using AI agents (Claude Code, Cursor) with prompts that encode project conventions and quality standards.",
+        phase: "2 · Implementation",
+        title: "Agents with skills",
+        desc: "Agents (Claude Code, Codex, Cursor) implement, guided by skills and by a project rules contract, such as mandatory TDD and 3 options before any new technology.",
       },
       {
-        phase: "Architecture level",
-        title: "Evals before merge",
-        desc: "I built evaluation pipelines to validate AI-generated code before it merges. The agent accelerates; I ensure quality. I've also integrated OpenAI and Anthropic Claude directly in product features.",
+        phase: "3 · Review",
+        title: "Code review with the goal skill",
+        desc: "A review skill reads the change, finds problems, ranks each one by severity and fixes it. I review what's left and decide what ships.",
       },
     ],
+    references: {
+      title: "References",
+      items: [
+        { label: "Matt Pocock · AI development methodology", href: "https://www.mattpocock.com/" },
+        { label: "The skills I use in this monorepo (.agents/skills)", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/.agents/skills" },
+        { label: "My paper: project management to deploy a generative AI tutor (UFRJ, 2026)", href: "#formacao" },
+        { label: "Artificial Intelligence applied to management and leadership · Grupo Alun e-book", href: "" },
+      ],
+    },
     proof: {
       title: "Not just talk. This is the contract my agents follow:",
       snippet:
@@ -243,6 +285,47 @@ export const en = {
       href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md",
       cta: "Read the full contract",
     },
+  },
+  education: {
+    title: "Education",
+    sub: "Project management and applied AI, with research done on real products.",
+    items: [
+      {
+        degree: "Postgraduate degree in Project Management",
+        school: "UFRJ",
+        period: "2025 – 2026",
+        work: "Paper: Project management for deploying a generative AI virtual tutor on an EdTech platform",
+        detail: "A case study of Edu, the AI tutor I led: a 5-stage lifecycle, cost, pedagogical design and data governance (LGPD) through the lens of PMBOK 8.",
+      },
+      {
+        degree: "B.Sc. in Information Systems",
+        school: "Faculdade Cesgranrio",
+        period: "2020 – 2023",
+        work: "Thesis: An app that connects people to events: assessing the user profile (with Samira Habib da Silva)",
+        detail: "A React Native and Supabase app with profile-based recommendations and a survey of 163 people. It became Partyu.",
+      },
+      {
+        degree: "IT Technician",
+        school: "Colégio Santo Inácio",
+        period: "2018 – 2019",
+        work: "",
+        detail: "",
+      },
+      {
+        degree: "Business Administration Technician",
+        school: "Senac",
+        period: "2016 – 2017",
+        work: "",
+        detail: "",
+      },
+    ],
+    extrasTitle: "Certifications and languages",
+    extras: [
+      "React Specialization · Rocketseat",
+      "React Native Fundamentals · Rocketseat",
+      "Neo4j Fundamentals · Neo4j Graph Academy",
+      "English B2, in progress · Cultura Inglesa",
+    ],
   },
   contact: {
     title: "Ready to ship something real.",
