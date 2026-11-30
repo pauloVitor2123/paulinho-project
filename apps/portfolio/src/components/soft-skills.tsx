@@ -2,17 +2,23 @@
 
 import { FadeUp } from "./fade-up";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 export function SoftSkills() {
   const { t } = useLang();
+  const embedded = useEmbedded();
   const s = t.softSkills;
 
   return (
-    <section id="soft-skills" className="py-24 bg-background" aria-labelledby="soft-skills-title">
+    <section
+      id={embedded ? undefined : "soft-skills"}
+      className={embedded ? "py-2" : "py-24 bg-background"}
+      aria-labelledby={embedded ? undefined : "soft-skills-title"}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        <FadeUp>
+        <FadeUp className={embedded ? "hidden" : ""}>
           <div className="text-center mb-16">
-            <h2 id="soft-skills-title" className="font-sans text-3xl md:text-4xl font-bold mb-4">
+            <h2 id={embedded ? undefined : "soft-skills-title"} className="font-sans text-3xl md:text-4xl font-bold mb-4">
               {s.title}
             </h2>
             <p className="text-muted text-lg max-w-2xl mx-auto">{s.sub}</p>

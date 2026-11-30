@@ -2,6 +2,7 @@
 
 import { FadeUp } from "./fade-up";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 const stepIcons = [
   // Inspect / glasses
@@ -23,17 +24,22 @@ const stepIcons = [
 
 export function AiWorkflow() {
   const { t } = useLang();
+  const embedded = useEmbedded();
 
   return (
-    <section className="py-24 bg-background" aria-labelledby="ai-title">
+    <section
+      id={embedded ? undefined : "ia"}
+      className={embedded ? "py-2" : "py-24 bg-background"}
+      aria-labelledby={embedded ? undefined : "ai-title"}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        <FadeUp>
+        <FadeUp className={embedded ? "hidden" : ""}>
           <div className="text-center mb-16">
             <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-3">
               AI-Native
             </p>
             <h2
-              id="ai-title"
+              id={embedded ? undefined : "ai-title"}
               className="font-sans text-3xl md:text-4xl font-bold mb-4"
             >
               {t.ai.title}

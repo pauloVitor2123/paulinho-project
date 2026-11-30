@@ -26,9 +26,9 @@ export function BentoGrid() {
     <section
       id="impacto"
       aria-label={b.name}
-      className="mx-auto max-w-[1280px] px-4 py-4 lg:px-10 lg:py-6"
+      className="mx-auto max-w-[1280px] px-4 pt-4 pb-24 lg:px-10 lg:pt-6 lg:pb-28"
     >
-      <div className="grid grid-flow-row-dense grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-6 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+      <div className="grid grid-flow-row-dense grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:min-h-[calc(100dvh-11.5rem)] lg:grid-cols-6 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)_auto]">
         <ProfileCard className="col-span-2 md:col-span-4 lg:col-span-3 lg:row-span-2" />
 
         <KpiCard
