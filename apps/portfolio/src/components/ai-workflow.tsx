@@ -82,24 +82,13 @@ export function AiWorkflow() {
           ))}
         </div>
         <FadeUp delay={0.2}>
-          <div className="mt-12 max-w-3xl mx-auto">
-            <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-subtle mb-4">
-              {t.ai.references.title}
-            </h3>
-            <ul className="divide-y divide-border rounded-2xl border border-border bg-surface" role="list">
-              {t.ai.references.items.map((ref) => (
-                <li key={ref.label} className="px-5 py-3 text-sm">
-                  {ref.href ? (
-                    <a
-                      href={ref.href}
-                      {...(ref.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="text-foreground hover:text-info transition-colors"
-                    >
-                      {ref.label} <span aria-hidden="true">{ref.href.startsWith("http") ? "↗" : "↓"}</span>
-                    </a>
-                  ) : (
-                    <span className="text-muted">{ref.label}</span>
-                  )}
+          <div className="mt-12 max-w-3xl mx-auto rounded-2xl border border-border bg-surface p-8">
+            <h3 className="font-sans text-lg font-semibold mb-5">{t.ai.production.title}</h3>
+            <ul className="flex flex-col gap-4" role="list">
+              {t.ai.production.items.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" aria-hidden="true" />
+                  {item}
                 </li>
               ))}
             </ul>

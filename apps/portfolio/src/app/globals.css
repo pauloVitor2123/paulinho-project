@@ -183,3 +183,12 @@ body {
     0 0 0 3px var(--bg),
     0 0 0 5px var(--info);
 }
+
+/* Visualizador de GIF (MediaViewer) */
+.media-dialog::backdrop {
+  background: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(6px);
+}
+.media-dialog[open] {
+  animation: bento-in var(--dur-base) var(--ease-out);
+}

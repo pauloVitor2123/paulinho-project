@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { MediaViewer } from "../media-viewer";
 import { useLang } from "@/i18n/context";
 
 const GASTON_REPO = "https://github.com/pauloVitor2123/gaston";
@@ -15,21 +15,13 @@ export function LabCard({ className = "", style }: { className?: string; style?:
       className={`bento-surface bento-in flex min-w-0 gap-5 overflow-hidden p-5 ${className}`}
       style={style}
     >
-      <a
-        href="/gaston-telegram.gif"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative h-60 w-[140px] shrink-0 overflow-hidden rounded-[10px] border border-border transition-colors hover:border-border-strong lg:h-auto lg:min-h-52"
-      >
-        <Image
-          src="/gaston-telegram.gif"
-          alt={lab.alt}
-          fill
-          unoptimized
-          sizes="140px"
-          className="object-cover object-bottom"
-        />
-      </a>
+      <MediaViewer
+        src="/gaston-telegram.gif"
+        alt={lab.alt}
+        sizes="140px"
+        thumbClassName="object-cover object-bottom"
+        className="h-60 w-[140px] shrink-0 rounded-[10px] border border-border transition-colors hover:border-border-strong lg:h-auto lg:min-h-52"
+      />
 
       <div className="flex min-w-0 flex-col justify-between gap-4">
         <div className="flex flex-col gap-2">
@@ -42,7 +34,7 @@ export function LabCard({ className = "", style }: { className?: string; style?:
         </div>
 
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <a href="#lab" className="text-info transition-colors hover:text-accent-light">
+          <a href="#work" className="text-info transition-colors hover:text-accent-light">
             {lab.cta} <span aria-hidden="true">→</span>
           </a>
           <a

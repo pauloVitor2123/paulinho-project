@@ -22,19 +22,8 @@ export function ProfileCard({ className = "" }: { className?: string }) {
             priority
             className="squircle size-[72px] border border-border-strong object-cover lg:size-[88px]"
           />
-          <span
-            className="absolute -right-0.5 -bottom-0.5 size-4 rounded-full border-[3px] border-surface bg-emerald"
-            aria-hidden="true"
-          />
         </div>
         <div className="flex min-w-0 flex-col gap-1">
-          <p className="flex items-center gap-2 text-sm font-medium text-emerald">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald opacity-50 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald" />
-            </span>
-            {b.status}
-          </p>
           <p className="font-mono text-xs text-subtle">{b.location}</p>
         </div>
       </div>

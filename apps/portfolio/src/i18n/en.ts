@@ -10,6 +10,8 @@ export interface Project {
   tags: string[];
   status: ProjectStatus;
   links: { kind: ProjectLinkKind; href: string }[];
+  /** cover: preenche a área cortando pelo rodapé (bom para GIFs verticais de chat). */
+  media?: { src: string; alt: string; cover?: boolean };
 }
 
 export const en = {
@@ -22,7 +24,6 @@ export const en = {
     contact: "Contact",
   },
   bento: {
-    status: "Open to opportunities",
     location: "Rio de Janeiro · Remote",
     name: "Paulo Vitor de Souza",
     title: "Tech Lead & Business-Focused Developer",
@@ -36,7 +37,7 @@ export const en = {
         badge: "Scale",
         value: "100K+",
         label: "students",
-        desc: "on the education app I built from scratch, across Android, iOS and Web",
+        desc: "on Exploradores, a gamified, adaptive learning app for Android, iOS and Web",
       },
       years: { badge: "Veteran", value: "7+", label: "years in production", desc: "2+ as Tech Lead" },
       quality: {
@@ -49,7 +50,7 @@ export const en = {
       tutor: {
         badge: "AI in production",
         value: "400K+",
-        label: "conversations with Edu, an AI tutor",
+        label: "conversations with Edu, Exploradores' AI tutor",
         desc: "174K users and 89.5% positive ratings; I led it from PoC to scale",
       },
     },
@@ -66,7 +67,7 @@ export const en = {
       name: "Gaston",
       desc: "A ride-hailing driver's cash register, run from a Telegram chat with an LLM.",
       alt: "Gaston on Telegram: logging fuel, lunch and income from the 99 app, a work shift, then the weekly /status summary",
-      cta: "Open Lab",
+      cta: "See project",
       code: "Code",
     },
   },
@@ -97,26 +98,26 @@ export const en = {
     links: { code: "Code", contract: "AI contract", demo: "Live demo" },
     items: [
       {
-        name: "Edu · AI tutor",
+        name: "Exploradores",
         company: "Jovens Gênios · Tech Lead",
-        type: "Generative AI · EdTech",
+        type: "Edtech · Android, iOS and Web · with an AI tutor",
         description:
-          "A conversational virtual tutor inside Exploradores. I led it from PoC (Jun 2025) to MVP (Sep 2025) and its expansion with audio and transcription. To keep cost under control, a two-model chain: a cheaper model answers first and a stronger one steps in only on failure.",
-        impact: "400,387 conversations · 174,593 unique users · 89.5% positive ratings (Sep 2025–Sep 2026)",
-        tags: ["LLM", "Two-model chain", "Helicone", "Next.js", "Scrum"],
+          "Every student learns at a different pace, and in a full classroom a teacher can't give everyone one-on-one support. Exploradores turns studying into a game and adapts each student's path to their performance. Inside it, Edu, a generative AI tutor, answers questions about the content and the exercises on the spot: one-on-one support that used to exist only in paid tutoring.",
+        impact: "100K+ students · 400K+ conversations with Edu in 12 months · 174K tutor users · 89.5% positive ratings",
+        tags: ["Next.js", "Neon (PostgreSQL)", "Rive", "LLM", "Helicone", "AWS", "GCP"],
         status: "live",
         links: [],
       },
       {
-        name: "Exploradores",
-        company: "Jovens Gênios · Full Ownership",
-        type: "Edtech · Android, iOS and Web",
+        name: "Gaston",
+        type: "Telegram bot · AI cash register for drivers",
         description:
-          "I designed and built ~80% of this gamified learning platform from scratch: planet exploration, battles, five quiz types and adaptive progression on a graph.",
-        impact: "100K+ students · Public and private school networks · Company serving 5,000+ institutions",
-        tags: ["Next.js", "Neon (PostgreSQL)", "Monorepo", "Rive", "AWS", "GCP"],
+          "Ride-hailing drivers rarely know what they actually earn per hour once fuel and food are paid. A ride-hailing driver's cash register in a Telegram chat. Type \"spent 90 on gas\" or \"got 300 from 99\" and an LLM turns it into categorized income, expenses and work shifts. /status shows the week's profit, R$/hour and R$/km.",
+        impact: "Public on Telegram · Open source · 45 test files · Multi-provider LLM",
+        tags: ["TypeScript", "Cloudflare Workers", "D1", "grammY", "Drizzle", "Zod", "Anthropic / OpenAI / OpenRouter"],
         status: "live",
-        links: [],
+        media: { src: "/gaston-telegram.gif", alt: "Gaston on Telegram: logging fuel, lunch and income from the 99 app, a work shift, then the weekly /status summary", cover: true },
+        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/gaston" }],
       },
     ] as Project[],
   },
@@ -132,20 +133,11 @@ export const en = {
         impact: "3 apps · ~110 automated tests · 0 lines typed by hand",
         tags: ["pnpm workspaces", "TypeScript strict", "Claude Code", "Vitest", "Drizzle"],
         status: "wip",
+        media: { src: "/gifs/paulinho-project.gif", alt: "Simulated agent session in the monorepo: grilling questions, a red then green test run and a review ranked by severity" },
         links: [
           { kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project" },
           { kind: "contract", href: "https://github.com/pauloVitor2123/paulinho-project/blob/main/CLAUDE.md" },
         ],
-      },
-      {
-        name: "Gaston",
-        type: "Telegram bot · AI cash register for drivers",
-        description:
-          "A ride-hailing driver's cash register in a Telegram chat. Type \"spent 90 on gas\" or \"got 300 from 99\" and an LLM turns it into categorized income, expenses and work shifts. /status shows the week's profit, R$/hour and R$/km.",
-        impact: "Public on Telegram · Open source · 45 test files · Multi-provider LLM",
-        tags: ["TypeScript", "Cloudflare Workers", "D1", "grammY", "Drizzle", "Zod", "Anthropic / OpenAI / OpenRouter"],
-        status: "live",
-        links: [{ kind: "code", href: "https://github.com/pauloVitor2123/gaston" }],
       },
       {
         name: "IndicAi",
@@ -168,6 +160,7 @@ export const en = {
         impact: "Survey of 163 people: 72.1% struggle to find events · PRD and 14 agent-ready specs",
         tags: ["React Native", "Supabase", "Python", "Embeddings", "PRD"],
         status: "wip",
+        media: { src: "/gifs/partyu.gif", alt: "Partyu concept screens: a group picks shared interests and gets event suggestions everyone matches" },
         links: [{ kind: "code", href: "https://github.com/pauloVitor2123/partyu" }],
       },
       {
@@ -178,6 +171,7 @@ export const en = {
         impact: "Server Components by default · TDD · In progress",
         tags: ["Next.js 16", "React 19", "BetterAuth", "PostgreSQL", "Drizzle", "Supabase"],
         status: "wip",
+        media: { src: "/gifs/blog-do-pv.gif", alt: "Blog do PV: the post list, a post page and the publishing dashboard" },
         links: [{ kind: "code", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/apps/blog-do-pv" }],
       },
     ] as Project[],
@@ -195,7 +189,7 @@ export const en = {
           "Led Edu, Exploradores' generative AI tutor, from PoC to MVP: 400K+ conversations and 174K+ users in 12 months, with 89.5% positive ratings",
           "I run every feature as a project: I negotiate scope and deadlines with stakeholders and set up alignment rituals against false expectations, with no dedicated PM",
           "Raised the platform health score from 83% to 95% in 8 months",
-          "Built ~80% of Exploradores (100K+ students on Android, iOS and Web), including gamification with adaptive progression on a graph",
+          "Built most of Exploradores from scratch, a gamified, adaptive learning app with 100K+ students on Android, iOS and Web",
           "Lead 4 devs and 1 QA (10+ devs over my career); made Spec-Driven Development + TDD the team standard",
           "Current stack: Next.js, Neon (PostgreSQL), monorepo, Rive, AWS and GCP",
         ],
@@ -236,12 +230,24 @@ export const en = {
       },
     ],
   },
+  softSkills: {
+    title: "How I work with people",
+    sub: "Shipping software is mostly about people. These are the skills my teams and stakeholders count on.",
+    items: [
+      { title: "Leadership", desc: "I lead 4 devs and 1 QA today, 10+ devs over my career. 1:1s, honest feedback and a growth plan for each person." },
+      { title: "Project management", desc: "Every feature runs as a project: scope, deadline, risks and alignment rituals, with no dedicated PM." },
+      { title: "Communication", desc: "I translate tech into business and business into tech. Stakeholders know what ships, when and why." },
+      { title: "Conflict resolution", desc: "When priorities or opinions clash, I bring the conversation back to data and the product goal, not to who is right." },
+      { title: "Proactivity", desc: "I flag problems before they turn into fires: deadline risk, tech debt and AI cost show up early on the table." },
+      { title: "Business first", desc: "I start from the problem and the business metric, then pick the simplest solution that moves it." },
+    ],
+  },
   stack: {
     title: "Tech stack",
     categories: [
       { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Rive", "Vue.js"] },
       { label: "Mobile", items: ["Flutter", "React Native"] },
-      { label: "Backend", items: ["Node.js", "GraphQL", "Python", "Laravel", ".NET"] },
+      { label: "Backend", items: ["Node.js", "GraphQL", "Python", "PHP", "Laravel", "Java", ".NET"] },
       { label: "Databases", items: ["PostgreSQL", "Neon", "Supabase", "Neo4j", "SQLite / D1"] },
       { label: "Cloud & DevOps", items: ["AWS", "GCP", "Vercel", "Cloudflare Workers", "Monorepo", "GitHub Actions"] },
       { label: "Testing", items: ["Vitest", "Jest", "Playwright", "TDD", "Spec-Driven"] },
@@ -254,27 +260,27 @@ export const en = {
     items: [
       {
         phase: "1 · Before coding",
-        title: "Grilling",
-        desc: "Before any code, the AI questions me about the problem until no ambiguity is left: business rules, edge cases and open decisions. The output becomes a spec and a domain glossary.",
+        title: "Grilling and PRD",
+        desc: "The AI interviews me one question at a time until no ambiguity is left: business rules, edge cases and open decisions. Out of it come the domain's ubiquitous language, a PRD and issues cut as vertical slices (tracer bullets), each shippable on its own.",
       },
       {
         phase: "2 · Implementation",
-        title: "Agents with skills",
-        desc: "Agents (Claude Code, Codex, Cursor) implement, guided by skills and by a project rules contract, such as mandatory TDD and 3 options before any new technology.",
+        title: "Agents, skills and TDD",
+        desc: "Agents (Claude Code, Codex, Cursor) get their context from skills and from a rules contract (CLAUDE.md). They work in short red-green-refactor loops: tests and strict TypeScript are the feedback loop that keeps the agent honest.",
       },
       {
         phase: "3 · Review",
         title: "Code review with the goal skill",
-        desc: "A review skill reads the change, finds problems, ranks each one by severity and fixes it. I review what's left and decide what ships.",
+        desc: "The skill reads the change, checks it against the spec and the repo's standards, ranks each problem by severity and fixes it. I review what's left and decide what ships.",
       },
     ],
-    references: {
-      title: "References",
+    production: {
+      title: "And when AI goes to production",
       items: [
-        { label: "Matt Pocock · AI development methodology", href: "https://www.mattpocock.com/" },
-        { label: "The skills I use in this monorepo (.agents/skills)", href: "https://github.com/pauloVitor2123/paulinho-project/tree/main/.agents/skills" },
-        { label: "My paper: project management to deploy a generative AI tutor (UFRJ, 2026)", href: "#formacao" },
-        { label: "Artificial Intelligence applied to management and leadership · Grupo Alun e-book", href: "" },
+        "One shared component owns every LLM call: a system prompt with the tutor's identity plus the student's context injected at runtime.",
+        "A conditional two-model chain keeps cost down: a cheaper model answers first and a stronger one steps in only on failure.",
+        "Cost and latency are tracked in Helicone, and user ratings are the quality signal (89.5% positive).",
+        "Governance is part of the scope: guardrails, teacher mediation and LGPD, as I documented in my UFRJ paper.",
       ],
     },
     proof: {
