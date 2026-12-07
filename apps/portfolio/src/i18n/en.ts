@@ -23,6 +23,20 @@ export const en = {
     stack: "Stack",
     contact: "Contact",
   },
+  dock: {
+    label: "Dock: open a section in a window",
+    close: "Close window",
+    items: {
+      work: { label: "Featured work", path: "~/work" },
+      lab: { label: "Lab", path: "~/lab" },
+      experience: { label: "Experience", path: "~/experience" },
+      people: { label: "How I work with people", path: "~/people" },
+      education: { label: "Education", path: "~/education" },
+      stack: { label: "Tech stack", path: "~/stack" },
+      ai: { label: "How I use AI", path: "~/ai" },
+      contact: { label: "Contact", path: "~/contact" },
+    },
+  },
   bento: {
     location: "Rio de Janeiro · Remote",
     name: "Paulo Vitor de Souza",

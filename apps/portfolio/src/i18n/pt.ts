@@ -9,6 +9,20 @@ export const pt: Translations = {
     stack: "Stack",
     contact: "Contato",
   },
+  dock: {
+    label: "Dock: abrir uma seção numa janela",
+    close: "Fechar janela",
+    items: {
+      work: { label: "Projetos em destaque", path: "~/projetos" },
+      lab: { label: "Lab", path: "~/lab" },
+      experience: { label: "Experiência", path: "~/experiencia" },
+      people: { label: "Como trabalho com pessoas", path: "~/pessoas" },
+      education: { label: "Formação", path: "~/formacao" },
+      stack: { label: "Stack técnica", path: "~/stack" },
+      ai: { label: "Como uso IA", path: "~/ia" },
+      contact: { label: "Contato", path: "~/contato" },
+    },
+  },
   bento: {
     location: "Rio de Janeiro · Remoto",
     name: "Paulo Vitor de Souza",

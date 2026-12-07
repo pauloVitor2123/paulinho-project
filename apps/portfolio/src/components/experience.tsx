@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { FadeUp } from "./fade-up";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 function DownloadIcon() {
   return (
@@ -16,13 +17,18 @@ function DownloadIcon() {
 
 export function Experience() {
   const { t } = useLang();
+  const embedded = useEmbedded();
 
   return (
-    <section id="experience" className="py-24 bg-background" aria-labelledby="experience-title">
+    <section
+      id={embedded ? undefined : "experience"}
+      className={embedded ? "py-2" : "py-24 bg-background"}
+      aria-labelledby={embedded ? undefined : "experience-title"}
+    >
       <div className="max-w-3xl mx-auto px-6">
-        <FadeUp>
+        <FadeUp className={embedded ? "hidden" : ""}>
           <h2
-            id="experience-title"
+            id={embedded ? undefined : "experience-title"}
             className="font-sans text-3xl md:text-4xl font-bold text-center mb-16"
           >
             {t.experience.title}

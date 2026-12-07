@@ -192,3 +192,28 @@ body {
 .media-dialog[open] {
   animation: bento-in var(--dur-base) var(--ease-out);
 }
+
+/* Janela do dock (OsWindow, desktop) */
+.os-window::backdrop {
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(4px);
+}
+.os-window[open] {
+  animation: os-window-in var(--dur-base) var(--ease-out);
+}
+@keyframes os-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-window[open],
+  .media-dialog[open] {
+    animation: none;
+  }
+}

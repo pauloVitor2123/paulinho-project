@@ -10,6 +10,8 @@ import { AiWorkflow } from "@/components/ai-workflow";
 import { Contact } from "@/components/contact";
 import { Education } from "@/components/education";
 import { SoftSkills } from "@/components/soft-skills";
+import { Dock } from "@/components/os/dock";
+import { OsWindow } from "@/components/os/os-window";
 
 export default function Page() {
   return (
@@ -28,6 +30,8 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <Dock />
+      <OsWindow />
     </>
   );
 }

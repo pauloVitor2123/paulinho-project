@@ -2,6 +2,7 @@
 
 import { FadeUp } from "./fade-up";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 const categoryColors: Record<string, string> = {
   Mobile: "text-sky-400 border-sky-400/30 bg-sky-400/8",
@@ -20,13 +21,18 @@ const categoryColors: Record<string, string> = {
 
 export function Stack() {
   const { t } = useLang();
+  const embedded = useEmbedded();
 
   return (
-    <section id="stack" className="py-24 bg-surface" aria-labelledby="stack-title">
+    <section
+      id={embedded ? undefined : "stack"}
+      className={embedded ? "py-2" : "py-24 bg-surface"}
+      aria-labelledby={embedded ? undefined : "stack-title"}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        <FadeUp>
+        <FadeUp className={embedded ? "hidden" : ""}>
           <h2
-            id="stack-title"
+            id={embedded ? undefined : "stack-title"}
             className="font-sans text-3xl md:text-4xl font-bold text-center mb-16"
           >
             {t.stack.title}

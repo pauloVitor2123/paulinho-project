@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLang } from "@/i18n/context";
+import { useEmbedded } from "./os/embedded";
 
 function MailIcon() {
   return (
@@ -32,9 +33,14 @@ function GitHubIcon() {
 
 export function Contact() {
   const { t } = useLang();
+  const embedded = useEmbedded();
 
   return (
-    <section id="contact" className="py-32 bg-surface" aria-labelledby="contact-title">
+    <section
+      id={embedded ? undefined : "contact"}
+      className={embedded ? "py-2" : "py-32 bg-surface"}
+      aria-labelledby={embedded ? undefined : "contact-title"}
+    >
       <div className="max-w-3xl mx-auto px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -47,7 +53,7 @@ export function Contact() {
           </p>
 
           <h2
-            id="contact-title"
+            id={embedded ? undefined : "contact-title"}
             className="font-sans text-4xl md:text-5xl font-bold mb-6 leading-tight"
           >
             {t.contact.title}

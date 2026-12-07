@@ -40,7 +40,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
   return (
     <article className="group flex flex-col h-full rounded-2xl border border-border bg-background overflow-hidden hover:border-accent/40 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
       <div
-        className={`relative ${compact ? "h-32" : "h-40"} flex items-end p-6 overflow-hidden ${headerGradients[index % headerGradients.length]}`}
+        className={`relative ${compact ? "min-h-32" : "min-h-40"} flex items-end p-6 pt-14 overflow-hidden ${headerGradients[index % headerGradients.length]}`}
       >
         <div
           className="absolute inset-0 opacity-30"
