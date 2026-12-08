@@ -1,0 +1,19 @@
+name = "financas-bot"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 09:00 em São Paulo (12:00 UTC): gera recorrentes e avisa no Telegram
+[triggers]
+crons = ["0 12 * * *"]
+
+# Descomente depois de criar o Hyperdrive:
+#   npx wrangler hyperdrive create financas-db --connection-string="<URL do Postgres do Supabase>"
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<id retornado pelo comando acima>"
+
+# Secrets (não versionar):
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+#   npx wrangler secret put DATABASE_URL   # só se não usar Hyperdrive

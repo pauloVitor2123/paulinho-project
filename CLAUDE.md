@@ -43,11 +43,14 @@ pnpm db:generate  # gera SQL de migration a partir do schema TypeScript
 ```
 paulinho-project/
 ├── apps/
-│   └── blog-do-pv/     ← blog pessoal (Next.js, App Router)
+│   ├── blog-do-pv/     ← blog pessoal (Next.js, App Router)
+│   ├── portfolio/      ← portfólio
+│   └── financas-bot/   ← bot do Telegram de finanças (Cloudflare Worker + grammY)
 └── packages/
     ├── ui/             ← componentes compartilhados (futuro)
     ├── config/         ← tsconfig, eslint compartilhados
-    └── db/             ← schema Drizzle e cliente de banco
+    ├── db/             ← schema Drizzle e cliente de banco
+    └── financas-core/  ← regras puras de finanças (fatura, parcelas, potes, recorrentes)
 ```
 
 ## Stack do blog-do-pv
@@ -98,6 +101,11 @@ Qual você prefere?
 
 ### `server-only` em testes
 O Vitest não entende o pacote `server-only`. O `vitest.config.ts` do `blog-do-pv` o aliasa para um stub em `src/__mocks__/server-only.ts`. Ao criar novos services/repositories com `import "server-only"`, os testes funcionam sem configuração adicional.
+
+### Finanças: escopo `budget` x `invoice_detail`
+Item de cartão (`invoice_detail`) só detalha a fatura; o orçamento soma apenas `budget`. Potes somam qualquer despesa com `pot_id`. Ver `packages/financas-core/src/reports.ts`.
+
+O Worker importa `@paulinho-project/db/schema` (só o schema), nunca o índice do pacote, que cria um `Pool` do `pg` e exige `DATABASE_URL` na carga.
 
 ### Pacote `@paulinho-project/db`
 Exporta o schema Drizzle (`posts`, `tags`, `postsToTags`, `user`, `session`, `account`, `verification`) e os helpers de query do Drizzle (`eq`, `desc`, etc.). O `db` client (instância `pg`) fica em `apps/blog-do-pv/src/libs/db.ts`.

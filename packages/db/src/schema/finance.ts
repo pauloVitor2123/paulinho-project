@@ -15,6 +15,8 @@ import {
 import { sql } from "drizzle-orm";
 import { user } from "./auth";
 
+// Todas as tabelas têm RLS ligado e nenhuma policy: o Data API do Supabase (chave anon)
+// não enxerga nada; só a conexão direta do site e do bot (Drizzle) acessa.
 export const financeDirectionEnum = pgEnum("finance_direction", ["income", "expense"]);
 // budget: entra no orçamento (boletos, faturas, entradas).
 // invoice_detail: item de cartão que só detalha uma fatura; não soma no orçamento.
@@ -46,7 +48,7 @@ export const financeCards = pgTable(
     check("finance_cards_closing_day", sql`${t.closingDay} between 1 and 31`),
     check("finance_cards_due_day", sql`${t.dueDay} between 1 and 31`),
   ],
-);
+).enableRLS();
 
 export const financePots = pgTable("finance_pots", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -55,7 +57,7 @@ export const financePots = pgTable("finance_pots", {
   // meta em pontos-base: 4500 = 45%
   targetBps: integer("target_bps").notNull(),
   ...timestamps,
-});
+}).enableRLS();
 
 export const financeInstallmentPlans = pgTable("finance_installment_plans", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -68,7 +70,7 @@ export const financeInstallmentPlans = pgTable("finance_installment_plans", {
     .references(() => financeCards.id),
   purchaseDate: date("purchase_date").notNull(),
   ...timestamps,
-});
+}).enableRLS();
 
 export const financeEntries = pgTable(
   "finance_entries",
@@ -104,7 +106,7 @@ export const financeEntries = pgTable(
       sql`${t.scope} <> 'invoice_detail' or (${t.cardId} is not null and ${t.invoiceMonth} is not null)`,
     ),
   ],
-);
+).enableRLS();
 
 export const financeRecurring = pgTable("finance_recurring", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -113,15 +115,18 @@ export const financeRecurring = pgTable("finance_recurring", {
   amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
   direction: financeDirectionEnum("direction").notNull(),
   dayOfMonth: integer("day_of_month").notNull(),
+  scope: financeScopeEnum("scope").notNull().default("budget"),
+  // assinatura no cartão: gera item de fatura nesse cartão
+  cardId: uuid("card_id").references(() => financeCards.id, { onDelete: "cascade" }),
   category: text("category").notNull().default("outros"),
   potId: uuid("pot_id").references(() => financePots.id, { onDelete: "set null" }),
   active: boolean("active").notNull().default(true),
   ...timestamps,
-});
+}).enableRLS();
 
 // Liga um chat do Telegram a um usuário do site. O bot só responde a chats ligados.
 export const financeTelegramLinks = pgTable("finance_telegram_links", {
   chatId: bigint("chat_id", { mode: "number" }).primaryKey(),
   userId: ownerId(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}).enableRLS();

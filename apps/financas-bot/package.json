@@ -1,0 +1,26 @@
+{
+  "name": "financas-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@paulinho-project/db": "workspace:*",
+    "@paulinho-project/financas-core": "workspace:*",
+    "drizzle-orm": "^0.43.1",
+    "grammy": "^1.48.0",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@types/pg": "^8.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.171.1"
+  }
+}

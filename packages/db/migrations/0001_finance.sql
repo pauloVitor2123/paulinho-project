@@ -14,6 +14,7 @@ CREATE TABLE "finance_cards" (
 	CONSTRAINT "finance_cards_due_day" CHECK ("finance_cards"."due_day" between 1 and 31)
 );
 --> statement-breakpoint
+ALTER TABLE "finance_cards" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "finance_entries" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" text NOT NULL,
@@ -36,6 +37,7 @@ CREATE TABLE "finance_entries" (
 	CONSTRAINT "finance_entries_invoice_detail_card" CHECK ("finance_entries"."scope" <> 'invoice_detail' or ("finance_entries"."card_id" is not null and "finance_entries"."invoice_month" is not null))
 );
 --> statement-breakpoint
+ALTER TABLE "finance_entries" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "finance_installment_plans" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" text NOT NULL,
@@ -48,6 +50,7 @@ CREATE TABLE "finance_installment_plans" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "finance_installment_plans" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "finance_pots" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" text NOT NULL,
@@ -57,6 +60,7 @@ CREATE TABLE "finance_pots" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "finance_pots" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "finance_recurring" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" text NOT NULL,
@@ -64,6 +68,8 @@ CREATE TABLE "finance_recurring" (
 	"amount_cents" bigint NOT NULL,
 	"direction" "finance_direction" NOT NULL,
 	"day_of_month" integer NOT NULL,
+	"scope" "finance_scope" DEFAULT 'budget' NOT NULL,
+	"card_id" uuid,
 	"category" text DEFAULT 'outros' NOT NULL,
 	"pot_id" uuid,
 	"active" boolean DEFAULT true NOT NULL,
@@ -71,12 +77,14 @@ CREATE TABLE "finance_recurring" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "finance_recurring" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "finance_telegram_links" (
 	"chat_id" bigint PRIMARY KEY NOT NULL,
 	"user_id" text NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "finance_telegram_links" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 ALTER TABLE "finance_cards" ADD CONSTRAINT "finance_cards_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_entries" ADD CONSTRAINT "finance_entries_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_entries" ADD CONSTRAINT "finance_entries_pot_id_finance_pots_id_fk" FOREIGN KEY ("pot_id") REFERENCES "public"."finance_pots"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
@@ -86,6 +94,7 @@ ALTER TABLE "finance_installment_plans" ADD CONSTRAINT "finance_installment_plan
 ALTER TABLE "finance_installment_plans" ADD CONSTRAINT "finance_installment_plans_card_id_finance_cards_id_fk" FOREIGN KEY ("card_id") REFERENCES "public"."finance_cards"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_pots" ADD CONSTRAINT "finance_pots_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_recurring" ADD CONSTRAINT "finance_recurring_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "finance_recurring" ADD CONSTRAINT "finance_recurring_card_id_finance_cards_id_fk" FOREIGN KEY ("card_id") REFERENCES "public"."finance_cards"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_recurring" ADD CONSTRAINT "finance_recurring_pot_id_finance_pots_id_fk" FOREIGN KEY ("pot_id") REFERENCES "public"."finance_pots"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "finance_telegram_links" ADD CONSTRAINT "finance_telegram_links_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "finance_entries_user_date_idx" ON "finance_entries" USING btree ("user_id","date");--> statement-breakpoint

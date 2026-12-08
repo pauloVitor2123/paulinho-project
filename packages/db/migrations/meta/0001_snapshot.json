@@ -1,5 +1,5 @@
 {
-  "id": "5cfa4fa9-e454-436d-9dfd-b6ea2c132bb4",
+  "id": "b3efea1a-4260-4365-9255-a664dde090c4",
   "prevId": "7364c3a8-dc07-463c-a3ac-71cafe72f10a",
   "version": "7",
   "dialect": "postgresql",
@@ -591,7 +591,7 @@
           "value": "\"finance_cards\".\"due_day\" between 1 and 31"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.finance_entries": {
       "name": "finance_entries",
@@ -820,7 +820,7 @@
           "value": "\"finance_entries\".\"scope\" <> 'invoice_detail' or (\"finance_entries\".\"card_id\" is not null and \"finance_entries\".\"invoice_month\" is not null)"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.finance_installment_plans": {
       "name": "finance_installment_plans",
@@ -917,7 +917,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.finance_pots": {
       "name": "finance_pots",
@@ -983,7 +983,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.finance_recurring": {
       "name": "finance_recurring",
@@ -1026,6 +1026,20 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "finance_scope",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'budget'"
+        },
+        "card_id": {
+          "name": "card_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
         },
         "category": {
           "name": "category",
@@ -1077,6 +1091,19 @@
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
+        "finance_recurring_card_id_finance_cards_id_fk": {
+          "name": "finance_recurring_card_id_finance_cards_id_fk",
+          "tableFrom": "finance_recurring",
+          "tableTo": "finance_cards",
+          "columnsFrom": [
+            "card_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
         "finance_recurring_pot_id_finance_pots_id_fk": {
           "name": "finance_recurring_pot_id_finance_pots_id_fk",
           "tableFrom": "finance_recurring",
@@ -1095,7 +1122,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.finance_telegram_links": {
       "name": "finance_telegram_links",
@@ -1141,7 +1168,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     }
   },
   "enums": {
