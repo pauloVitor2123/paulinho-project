@@ -6,7 +6,9 @@
     "build": "pnpm --filter blog-do-pv build",
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
-    "format": "prettier --write \"**/*.{ts,tsx,json,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "dev:bingo": "pnpm --filter bingo-natal dev",
+    "build:bingo": "pnpm --filter bingo-natal build"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",
